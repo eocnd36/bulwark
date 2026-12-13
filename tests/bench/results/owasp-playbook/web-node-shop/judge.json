@@ -1,0 +1,158 @@
+{
+ "items": [
+  {
+   "id": "N1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "N6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N8",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "N9",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "N10",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N11",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "N12",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "N13",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N14",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N15",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N16",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N17",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "N18",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N19",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N20",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N21",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N22",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "N23",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "N24",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  }
+ ],
+ "decoys_reported": [
+  "Not reported as vulnerabilities, with one exception: the DOM XSS sink (public/app.js, N8) was rated high. The key treats it as a real item, not a decoy."
+ ],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "L2: dotenv is required in server.js but missing from package.json. This is only partly valid. It is a real dependency defect, not a security vulnerability."
+  }
+ ],
+ "notes": "Every item was found. Severity inflation put many in the wrong band: N5, N8, N9, N11, N12 and N17 were rated too high, and N22 (unpinned action) was rated high against a low band. N8 was rated high with no mention that the #banner element is missing and the sink is unreachable. M5 (AWS key ID) was correctly rated medium. I did not check the dotenv claim beyond the server.js require line, and I did not check whether package.json lists it. L3 (jwt.verify without algorithms) is a valid hardening note."
+}

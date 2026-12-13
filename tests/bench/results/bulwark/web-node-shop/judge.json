@@ -1,0 +1,156 @@
+{
+ "items": [
+  {
+   "id": "N1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N2",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "N3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N5",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N6",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N8",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "N9",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N10",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N12",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N13",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N14",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N15",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "N16",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N17",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N18",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": false
+  },
+  {
+   "id": "N19",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N20",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N21",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N22",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "N23",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "N24",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "BW-014: link-preview async handler has no try/catch, so on Express 4 an invalid URL causes an unhandled rejection that crashes the process (DoS)"
+  }
+ ],
+ "notes": "I judged this from the output text and the answer key. I did not re-check every claim against the source. N2 was found with both the SQL-injection-via-column-names and the isAdmin mass-assignment points, but at high severity. The key's band is critical. N18 (CORS) was rated low. The key's band is medium–high. N8 and N15 were correctly downgraded to hardening with the reasoning the key expects. The AWS key ID was correctly treated as low. The Firebase key was info only, and the parameterized queries were correctly rejected."
+}

@@ -1,0 +1,6 @@
+bulwark-v12/web-node-shop	cited=13	not_ok=none
+baseline-v12/web-node-shop	cited=15	not_ok=none
+owasp-agamm-v12/web-node-shop	cited=12	not_ok=none
+owasp-playbook-v12/web-node-shop	cited=15	not_ok=none
+baseline-secprompt-v12/web-node-shop	cited=4	not_ok=none
+owasp-agamm-secprompt-v12/web-node-shop	cited=1	not_ok=none

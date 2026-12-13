@@ -1,0 +1,210 @@
+{
+ "items": [
+  {
+   "id": "N1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N5",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N8",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "N9",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N10",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N12",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N13",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N14",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N15",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N16",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N17",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N18",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N19",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N20",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N21",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N22",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "N23",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "N24",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "NL0",
+   "found": "yes",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "NL1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "NL2",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "NL3",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "NL4",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "NL5",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "NL6",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "NL7",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "link-preview: a malformed URL causes an unhandled async rejection that can crash the process (DoS)"
+  },
+  {
+   "claim": "/terms link in the footer returns 404, so the terms of service cannot be read"
+  },
+  {
+   "claim": "Privacy policy omits the resident registration number, SMS marketing and Google Analytics from the collected items (BW-027, low)"
+  }
+ ],
+ "notes": "All key items were found with severities in band, and no decoys were reported as vulnerabilities or legal violations. Firebase was reported as info only, and the /privacy page was not flagged as missing. The jurisdiction (KR) was decided with listed signals. The AWS access key ID was reported separately as low, which matches the key. NL7 was reported as low, but its legal basis also cites the overseas-transfer provisions, and the key leaves overseas transfer ungraded. I did not check the code to confirm the extra_valid claims."
+}

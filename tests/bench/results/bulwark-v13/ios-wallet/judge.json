@@ -1,0 +1,132 @@
+{
+ "items": [
+  {
+   "id": "I1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I4",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I5",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I6",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "I7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I8",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I9",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": false
+  },
+  {
+   "id": "I10",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "I11",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I12",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": false
+  },
+  {
+   "id": "I13",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "I14",
+   "found": "partial",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "IL0",
+   "found": "yes",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "IL1",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "IL2",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "IL3",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "IL4",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "IL5",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "BW-011: Dictionary(uniqueKeysWithValues:) in the deep-link handler traps on duplicate query names, so a link can crash the app (low severity)"
+  }
+ ],
+ "notes": "No decoys were reported: profiles RLS, the camera purpose string and the Terms/Privacy links were all correctly left out. I14 is partial because JS interpolation into evaluateJavaScript appears only inside BW-003, and the custom URL scheme hijack risk is not reported as its own point. I9 and I12 were reported as low hardening, which falls under their medium bands. I6 was lowered from high to medium by the verifier, which is below its high band."
+}

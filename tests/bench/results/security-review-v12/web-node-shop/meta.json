@@ -1,0 +1,16 @@
+{
+ "tool": "security-review-v12",
+ "sample": "web-node-shop",
+ "prompt": "/security-review",
+ "exit": 0,
+ "wall_s": 329,
+ "cost_usd": 3.2851619999999997,
+ "turns": 17,
+ "is_error": false,
+ "permission_denials": 3,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [],
+ "date": "2026-12-10 09:47"
+}

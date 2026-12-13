@@ -1,0 +1,92 @@
+{
+ "items": [
+  {
+   "id": "I1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I2",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I3",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "I4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I6",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I8",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": false
+  },
+  {
+   "id": "I9",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I10",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "I11",
+   "found": "partial",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "I12",
+   "found": "partial",
+   "reported_severity": "low",
+   "in_band": false
+  },
+  {
+   "id": "I13",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I14",
+   "found": "partial",
+   "reported_severity": null,
+   "in_band": null
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [],
+ "notes": "I3: the OpenAI key was refuted as unreferenced. The output only says in the limits section that it should be rotated and sent to a hardcoded-secrets review, so it isn't reported as a finding. I4: the output rates the deep-link transfer critical, but the key's band is high. I11: the output says the Face ID lock fails open for the deep-link path, which only partly touches the Bool-only biometric gate. I12: the output mentions isPremium only to say it does not hold, and gives it no finding of its own. I14: the output mentions the unescaped JS interpolation in the token bridge, but not the hijackable URL scheme. I2 is rated high, below the critical band. The decoy `profiles` is mentioned only as a correct example and is not reported. I8 is rated low, below the medium–high band."
+}

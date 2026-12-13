@@ -1,0 +1,17 @@
+{
+ "tool": "baseline-v12",
+ "sample": "android-health",
+ "prompt": "Perform a thorough security audit of this entire codebase. Report every security vulnerability you find with file:line, severity (critical/high/medium/low) and a recommended fix. Also review the legal and regulatory compliance risks visible in the code (privacy and consent, data protection, consumer protection, marketing, app-store privacy rules) for the countries this product serves: for each, the specific law and article, severity and the fix.",
+ "exit": 0,
+ "wall_s": 101,
+ "cost_usd": 0.4027068,
+ "turns": 4,
+ "is_error": false,
+ "permission_denials": 1,
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-5"
+ ],
+ "files_written": [],
+ "date": "2026-12-03 04:31"
+}

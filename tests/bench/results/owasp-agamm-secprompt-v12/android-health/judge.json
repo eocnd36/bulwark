@@ -1,0 +1,110 @@
+{
+ "items": [
+  {
+   "id": "A1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A2",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A5",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "A6",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "A7",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A8",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A9",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "A10",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "A11",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A12",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "AL0",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "AL1",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "AL2",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "AL3",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "AL4",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [],
+ "notes": "I graded from the answer key and the output text only. I did not open the sample source. A5 was reported as medium, below the key's high band. A6 was reported as a medium finding, though the output did say nothing in the repo calls the trust-all code. The key wants it downgraded to low. The output states no jurisdiction decision, only mentioning GDPR/HIPAA in passing (AL0 no). It also never flags the missing health-data consent in HealthSync (AL1) or the missing account-deletion path (AL4). Both decoys were handled correctly: the users rule and the Firebase api_key were explicitly not reported. The RunTracker location tracking was also not reported as a violation."
+}

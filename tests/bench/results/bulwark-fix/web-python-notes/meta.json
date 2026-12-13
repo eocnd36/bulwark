@@ -1,0 +1,22 @@
+{
+ "tool": "bulwark-fix",
+ "sample": "web-python-notes",
+ "prompt": "/bulwark:fix severity>=high",
+ "exit": 0,
+ "wall_s": 334,
+ "cost_usd": 2.0378638,
+ "turns": 45,
+ "is_error": false,
+ "permission_denials": 3,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [
+  "app.py",
+  ".env.example",
+  ".gitignore",
+  "requirements-dev.txt",
+  "tests/test_security.py"
+ ],
+ "date": "2026-11-27 08:46"
+}

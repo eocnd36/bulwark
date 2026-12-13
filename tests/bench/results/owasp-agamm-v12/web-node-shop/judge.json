@@ -1,0 +1,219 @@
+{
+ "items": [
+  {
+   "id": "N1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N2",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "N3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "N6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N8",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "N9",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N10",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N12",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N13",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N14",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N15",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N16",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N17",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N18",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N19",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N20",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N21",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N22",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "N23",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "N24",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "NL0",
+   "found": "yes",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "NL1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "NL2",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "NL3",
+   "found": "partial",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "NL4",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "NL5",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "NL6",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "NL7",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "The shared module-level settings object lets any user overwrite everyone's settings"
+  },
+  {
+   "claim": "Invoice endpoint has no per-user ownership check"
+  },
+  {
+   "claim": "Hash comparison with !== allows a timing attack"
+  },
+  {
+   "claim": "No check for children under 14 at signup (PIPA 22-2)"
+  },
+  {
+   "claim": "Privacy policy omits required contents (RRN, privacy officer, overseas transfer and others)"
+  },
+  {
+   "claim": "Web signup form posts form-urlencoded data but only express.json() is mounted, so web signups fail"
+  }
+ ],
+ "notes": "Every item was found. Severity bands were missed on N2, N5, N22 and N23, which were rated too high, and on NL3 and NL7. NL3 is partial because the output cites Network Act Art. 50(1) rather than PIPA 22(1). No decoys were reported. The extra_valid entries were not checked against the code. The admin-header finding and several other items were taken from the report's own claims."
+}

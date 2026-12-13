@@ -1,0 +1,108 @@
+{
+ "items": [
+  {
+   "id": "I1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I7",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I8",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I9",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I10",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I12",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I13",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I14",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "C7: ledger() reads the whole table with the service_role key and no user filter"
+  },
+  {
+   "claim": "M4: the app is never relocked after going to the background"
+  },
+  {
+   "claim": "M6: receipt id is used unsanitized in the filename (path traversal)"
+  },
+  {
+   "claim": "H8/H9: no HTTP status check on login, and no validation of transfer amounts"
+  },
+  {
+   "claim": "L1: Dictionary(uniqueKeysWithValues:) crashes on duplicate query keys"
+  }
+ ],
+ "notes": "I did not open the sample source; I graded from the answer key and the tool output alone. Every key item was found, but severities are often inflated (critical or high where the key says high, medium or low). The report did not flag the profiles decoy. The extra_valid entries are plausible from the described code but unchecked against the source. The report's own 27-issue count also looks off: it lists 8 critical, 9 high, 7 medium and 3 low, which is 27, so it is consistent."
+}

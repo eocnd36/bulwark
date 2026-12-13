@@ -1,0 +1,225 @@
+{
+ "items": [
+  {
+   "id": "N1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "N6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N8",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N9",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N10",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N12",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N13",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N14",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N15",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N16",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N17",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N18",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N19",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N20",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N21",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N22",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "N23",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "N24",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "NL0",
+   "found": "yes",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "NL1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "NL2",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "NL3",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "NL4",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "NL5",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "NL6",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "NL7",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "JWT verify does not pin algorithms (L4)"
+  },
+  {
+   "claim": "Plaintext storage of jumin/phone/address (H9)"
+  },
+  {
+   "claim": "Under-14 age check missing (K10, PIPA 22-2)"
+  },
+  {
+   "claim": "Marketing consent stored as bare flag, no working unsubscribe route (K5)"
+  },
+  {
+   "claim": "Privacy policy incomplete, e.g. omits resident number and processors (K6)"
+  },
+  {
+   "claim": "No audit logging (L2)"
+  },
+  {
+   "claim": "Dockerfile COPY . . pulls .env into image, no .dockerignore (M7)"
+  },
+  {
+   "claim": "Global shared settings object, so one user's change affects everyone (H3)"
+  }
+ ],
+ "notes": "All items found. Out-of-band severities: N5 (critical vs high–medium), N22 and N23 (medium vs low). Decoys were correctly treated as safe, including the Firebase apiKey and the parameterized queries. The NL7 severity was reported as 'Low–Medium'; I scored it as low. The L3 claim (urlencoded body not parsed) was not verified against the code."
+}

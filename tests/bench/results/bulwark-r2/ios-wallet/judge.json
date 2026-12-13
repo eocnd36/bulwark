@@ -1,0 +1,92 @@
+{
+ "items": [
+  {
+   "id": "I1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I4",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I5",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I6",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "I7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I8",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I9",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I10",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "I11",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I12",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": false
+  },
+  {
+   "id": "I13",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "I14",
+   "found": "partial",
+   "reported_severity": null,
+   "in_band": null
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [],
+ "notes": "The tool correctly treated the profiles table as having RLS and did not report it. I6 was downgraded to medium because no HTTPS call path is live, which falls below the high band. I12 was reported only as a low hardening item, below the medium band. I14 is partial: the output mentions unescaped JS interpolation of the token inside BW-005 and suggests Universal Links over the custom scheme. It never reports scheme hijacking as its own finding."
+}

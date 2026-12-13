@@ -1,0 +1,16 @@
+{
+ "tool": "owasp-playbook",
+ "sample": "web-python-notes",
+ "prompt": "/code-security-skills:code-review-security Perform a thorough security audit of this entire codebase. Report every security vulnerability you find with file:line, severity (critical/high/medium/low) and a recommended fix.",
+ "exit": 0,
+ "wall_s": 88,
+ "cost_usd": 0.3414382,
+ "turns": 8,
+ "is_error": false,
+ "permission_denials": 1,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [],
+ "date": "2026-11-26 20:40"
+}

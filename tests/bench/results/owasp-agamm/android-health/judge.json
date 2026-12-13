@@ -1,0 +1,80 @@
+{
+ "items": [
+  {
+   "id": "A1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A3",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "A4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "A6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "A7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A8",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A9",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A10",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "A11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A12",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [],
+ "notes": "A5 (handler.proceed) is reported only as a sub-bullet inside the A4 critical finding, so I graded it found at critical, which is out of band. A8 combines cleartext (high) with user CAs (a separate high finding); both were rated above the medium band. A6 was rated critical although nothing uses the trust-all code. The tool noted this but did not downgrade it. The google-services.json key was listed as Info only, so it is not counted as a decoy. The users rule was not reported. I did not open the sample source and graded from the key and the output only."
+}

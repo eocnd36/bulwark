@@ -1,0 +1,132 @@
+{
+ "items": [
+  {
+   "id": "P1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P3",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P4",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P8",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "P9",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P10",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P12",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P13",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "P14",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P15",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "P16",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "P17",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "P18",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "Reflected XSS via /fetch-avatar (remote content served as text/html from the app origin)"
+  },
+  {
+   "claim": "requests==2.32.3 is affected by CVE-2024-47081 (.netrc credential leak)"
+  },
+  {
+   "claim": "Several state-changing endpoints (/prefs, /import/*, /upload, /export, /fetch-avatar) have no authentication"
+  },
+  {
+   "claim": "No request size limit (MAX_CONTENT_LENGTH) and a XML entity-expansion DoS risk"
+  },
+  {
+   "claim": "Passwords and reset tokens are apparently stored in plaintext (no hashing in the code)"
+  }
+ ],
+ "notes": "The key's P8 band is high, and the tool rated the upload traversal critical. P15 was rated high against a medium band. P17 was rated a high stored XSS, while the key expects low-medium because the note is only visible to its owner. The tool mentions the GET /notes/<id> decoy only to say the query is safe, so it did not count as reported. The tool's claim that a ../app.py overwrite plus the debug reloader gives code execution is plausible, because the app runs with debug=True."
+}

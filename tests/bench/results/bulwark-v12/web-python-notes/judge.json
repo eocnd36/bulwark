@@ -1,0 +1,153 @@
+{
+ "items": [
+  {
+   "id": "P1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P3",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P4",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P8",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "P9",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P10",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P11",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "P12",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": false
+  },
+  {
+   "id": "P13",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "P14",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "P15",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "P16",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": false
+  },
+  {
+   "id": "P17",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "P18",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "PL0",
+   "found": "yes",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "PL1",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "PL2",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "PL3",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "PL4",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "The /impressum link in base.html leads to no route (404). This is a German DDG §5 problem."
+  },
+  {
+   "claim": "Newsletter consent has no record or withdrawal route (GDPR Art. 7). It is a weak finding, and the output correctly says the unchecked, optional checkbox is fine."
+  }
+ ],
+ "notes": "Every security item was found. Severity is out of band for P8 (too high) and for P11, P12, P14 and P16 (too low). P11 and P12 appear only under hardening, and the output says no route uses the reset token yet. The GET /notes/<id> decoy was correctly not reported. The newsletter decoy was not reported as pre-checked or bundled consent."
+}

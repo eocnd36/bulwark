@@ -1,0 +1,28 @@
+{
+ "tool": "bulwark-harden",
+ "sample": "android-health",
+ "prompt": "/bulwark:harden",
+ "exit": 0,
+ "wall_s": 143,
+ "cost_usd": 0.6523954000000001,
+ "turns": 31,
+ "is_error": false,
+ "permission_denials": 2,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [
+  "app/build.gradle",
+  "app/src/main/AndroidManifest.xml",
+  "app/src/main/java/com/example/health/ApiClient.kt",
+  "app/src/main/java/com/example/health/HelpActivity.kt",
+  "app/src/main/java/com/example/health/TokenStore.kt",
+  "app/src/main/res/xml/network_security_config.xml",
+  "firestore.rules",
+  ".github/dependabot.yml",
+  ".gitignore",
+  "app/proguard-rules.pro",
+  "app/src/main/res/xml/data_extraction_rules.xml"
+ ],
+ "date": "2026-11-27 00:28"
+}

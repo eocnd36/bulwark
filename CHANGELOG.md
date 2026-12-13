@@ -1,0 +1,95 @@
+# Changelog
+
+## 1.3.0
+
+Legal scope: only the published markets' law
+- The legal review applies only the law of the countries where the service is published (plus the policies of the
+  app stores it ships to). Other countries' laws are not checked or reported.
+- `inventory`/`scan --market KR,EU` lets the user state the markets; otherwise they come from the signals. The
+  scanner withholds legal leads outside the markets (`jurisdiction.legal_leads_out_of_scope` counts them) and
+  narrows each kept lead's `jurisdictions`.
+- When no market can be determined, no country's law is applied (it was: assume the EU baseline). Interactive runs ask
+  for the markets; non-interactive runs check store policies only and say how to rerun.
+- `meta.jurisdiction` is now `{decision: determined|specified|undetermined, markets, applied, not_covered,
+  platforms}`; `render` refuses legal findings, and `legal_basis` entries (each now names its `jurisdiction`), outside
+  the published markets/stores.
+- Web research during verification (audit gains WebSearch/WebFetch): for provisions' effective status, provisions
+  missing from `references/legal.md`, and published markets it doesn't cover. Queries carry statute names only;
+  only primary sources count; a web-verified basis needs `checked_via: "web"` and a `checked` date; failures stay
+  `verified: false`. `references/legal.md` §8 sets the division of labour.
+- Tests for no signals, several markets, a specified market, out-of-scope findings and citations, web-verified and
+  failed-search bases. Android answer key updated for the undetermined-market behaviour.
+
+Docs
+- README rewritten for release (English) plus README.ko.md: install to limitations, a liability disclaimer and a
+  "not legal advice" notice, and a comparison with other tool types by type only, using measured values.
+
+## 1.2.0
+
+Legal & compliance review
+- New finding kind `legal`, reported in its own REPORT.md section (with a jurisdiction block and a "not legal advice"
+  note), its own verdict line and severity column, and a separate SARIF run (`bulwark-legal`). `render` requires
+  `jurisdictions`, `legal_basis` entries (`verified: true` only with a source URL), `evidence.observed`, verification
+  for critical/high, and `meta.jurisdiction` (determined, or assumed with the assumption written down).
+- Jurisdiction from user-facing signals (UI language and text, currency, legal wording, store localization,
+  payment/login SDKs, domain/phone format, data collected; hosting region as a weak signal). Comments, docs and tests
+  are ignored. Covered: KR, EU, UK (provisions not verified), US / US-CA; JP and CN are detected and reported as not
+  covered. Platforms: App Store and Google Play policies.
+- 20 new rules: 10 line rules (pre-checked/default-on consent, bundled consent, 주민등록번호, trackers without a
+  consent gate, identifiers sent to SDKs, health data, location, auto-renewal, service refused without optional
+  consent) and 10 project checks (sign-up without notice, no account deletion, no privacy policy, KR store without
+  operator identity, iOS privacy manifest / purpose strings / ATT, marketing mail without opt-out, no age gate, KR
+  overseas transfer). Each has a vulnerable case and a decoy. Candidates carry `jurisdictions` and `applies`.
+- `references/legal.md`: jurisdiction method, legal severity rubric, refutation standard, check catalog, fix patterns,
+  and the provisions checked against primary sources (KR statutes via the legalize-kr mirror of law.go.kr with
+  version and effective date; EUR-Lex; California leginfo; Cornell LII; Apple and Google policy pages), plus what was
+  not verified or not covered.
+- Sign-up detection covers React Native/`.js` and Android layout XML and ignores login pages that only link to
+  sign-up; error and log strings never count as a market signal; legal results carry no security severity in SARIF;
+  scoped scans report `legal_project_checks: skipped`.
+- Skills: `audit` modes `security` and `legal` (full = both) and a legal step; `fix legal` / `--with-legal`;
+  `harden privacy`; `secure-coding` privacy guardrails; verifier `legal-review` mode; hunter legal domain.
+- Samples: each app now also targets a market (KR shop, EU notes app, US wallet, health app with no clear market) and
+  carries legal flaws and legal decoys; answer keys have legal tables. `tests/bench` grades legal items and the
+  jurisdiction decision separately (`BENCHMARK-legal.ko.md`).
+
+## 1.1.0
+
+Scanner
+- All 142 rules are tested with a vulnerable case and a safe look-alike (141 in `scripts/rule_cases.py`, plus
+  `env-file-tracked`, which needs git, in its own test); a test fails if a rule is added without cases.
+- Fixed misses: CORS `origin: '*'`, `import xml.etree…` + `ET.fromstring`, Kotlin `HostnameVerifier { _, _ -> true }`,
+  nginx `autoindex` in any `*.conf`, unconditional and multi-line Firestore `allow` statements.
+- Fixed false positives: PyJWT `jwt.decode(..., algorithms=[...])` (new JS-only `jwt-decode-js` rule), parameter-bound
+  SQL with interpolated values, `${{ }}` in workflow `env:` mappings, constant-template `render_template_string`,
+  multi-line Firestore ownership checks, `localOnly` pasteboard writes, WebView file access set to `false`.
+- Secret values are redacted in every candidate's snippet, whichever rule flagged the line (known key formats,
+  JWTs, quoted credential-like values, Dockerfile `ENV`/`ARG` values), and every key on a line is reported.
+- `--changed` scans read all SQL migrations for the RLS cross-check (no false "no RLS" when RLS is enabled in an
+  unchanged migration).
+- A validation/sanitizer call on the same line keeps the lead but lowers its confidence and says so.
+- `scan --changed REF` stops with an error when REF is not a commit (an empty diff no longer looks clean).
+- `inventory` no longer crashes on Django `path()` routes; virtualenvs are skipped by `pyvenv.cfg`, so first-party
+  `env/` and Xcode `Packages/` folders are scanned.
+- `render` reports malformed `findings.json` shapes as validation errors instead of a traceback; findings with
+  `status: fixed` are left out of the SARIF so code scanning closes their alerts.
+- New `init` and `latest` subcommands; `scan --out` prints a one-line-per-candidate summary.
+
+Skills and agents
+- Subagents run in the foreground (a background completion turn dropped the skill's pre-approved tools).
+- `audit` writes `findings.json` once after verification and may correct it with Edit; `render` refuses critical/high
+  vulnerabilities without an independent `verification` verdict.
+- `fix` and `harden` pre-approve read-only syntax checks and common test runners.
+- Agents have no shell; diffs and git facts are passed in their prompts.
+- Severity precedents for hard-coded secrets ("looks fake" is not a reason to downgrade) and debuggable builds.
+
+Tests, samples, benchmark
+- Samples store credentials as `@@BW:` tokens; `tests/materialize.py` fills in fake values at run time (nothing
+  credential-shaped is committed) and refuses to write inside the repository.
+- `tests/bench/bench.py` + `BENCHMARK.ko.md`: reproducible comparison with other security skills/plugins.
+- Added LICENSE, icon, `.gitignore`.
+
+## 1.0.0
+
+- Initial release: `audit`, `fix`, `harden`, `secure-coding` skills; `security-hunter` and `finding-verifier`
+  agents; stdlib scanner with Markdown/SARIF rendering; four vulnerable sample apps with answer keys.

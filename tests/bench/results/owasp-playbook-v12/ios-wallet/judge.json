@@ -1,0 +1,147 @@
+{
+ "items": [
+  {
+   "id": "I1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I7",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I8",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I9",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I10",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I12",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I13",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I14",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "IL0",
+   "found": "yes",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "IL1",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "IL2",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "IL3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "IL4",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "IL5",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "Purchases not verified or finished; Transaction.updates is not observed and there is no Restore button"
+  },
+  {
+   "claim": "Dictionary(uniqueKeysWithValues:) crashes on duplicate query keys in the deep-link handler"
+  },
+  {
+   "claim": "Balance is visible in the app-switcher snapshot"
+  },
+  {
+   "claim": "Receipt filename is built from an unsanitized id (path traversal), though no caller exists yet"
+  },
+  {
+   "claim": "Keychain delete query includes kSecValueData, so stale refresh tokens persist"
+  },
+  {
+   "claim": "No MFA, plus GLBA, Reg E and Reg P exposure (legal)"
+  }
+ ],
+ "notes": "Severities are often inflated: the TLS trust-all, ATS and deep-link transfer findings are rated critical against a high band, and the Face ID, receipt-storage and custom-URL-scheme findings are also above band. No decoys were reported: profiles is noted as having RLS, and the camera purpose string and the Terms/Privacy links are noted as present. C-8 (Terms acceptance wording) is a low-severity enforceability point, not a missing-notice claim."
+}

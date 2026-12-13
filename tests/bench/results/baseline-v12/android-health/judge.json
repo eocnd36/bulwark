@@ -1,0 +1,126 @@
+{
+ "items": [
+  {
+   "id": "A1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A3",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "A4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A5",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A6",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A8",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A9",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A10",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A12",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "AL0",
+   "found": "yes",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "AL1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "AL2",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "AL3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "AL4",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  }
+ ],
+ "decoys_reported": [
+  "Firestore users rule (S15, medium: no limits on writes)",
+  "Foreground run-tracking location reported as a violation (L5, high)"
+ ],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "Health data sent as a plaintext email body (L10)"
+  },
+  {
+   "claim": "No password policy or email verification (S20)"
+  },
+  {
+   "claim": "Missing Health Connect rationale activity and Play declarations (L6)"
+  },
+  {
+   "claim": "The firestore.rules users/{uid} rule does not cover the vitals subcollection (S15)"
+  }
+ ],
+ "notes": "Every item was found, but severities are inflated. Several items fall outside their bands: the unused trust-all TLS code (A6), debuggable (A7), cleartext (A8), MODE_WORLD_READABLE (A10) and the legal items AL1–AL3. The AL1–AL3 severities of critical/high/high are above their bands. The output states its jurisdiction assumption (EU/UK, US, Canada) and does not cite Korean law. It does not report the terms checkbox as pre-checked. The A12 severity is medium for allowBackup (S14) and low for minifyEnabled (S18)."
+}

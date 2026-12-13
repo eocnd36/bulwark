@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "bulwark",
+  "description": "Security audit, remediation and hardening for web services and mobile apps.",
+  "owner": {
+    "name": "bulwark contributors"
+  },
+  "plugins": [
+    {
+      "name": "bulwark",
+      "description": "Audit -> verify -> rate -> fix -> harden pipeline for web and mobile codebases, with a jurisdiction-aware legal-compliance review.",
+      "source": "./",
+      "category": "security"
+    }
+  ]
+}

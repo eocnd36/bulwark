@@ -1,0 +1,17 @@
+{
+ "tool": "tob-insecure-defaults-v12",
+ "sample": "android-health",
+ "prompt": "/insecure-defaults:audit",
+ "exit": 0,
+ "wall_s": 174,
+ "cost_usd": 2.4852157000000004,
+ "turns": 4,
+ "is_error": false,
+ "permission_denials": 1,
+ "models": [
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "files_written": [],
+ "date": "2026-12-10 09:52"
+}

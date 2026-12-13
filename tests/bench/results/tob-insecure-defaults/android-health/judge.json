@@ -1,0 +1,80 @@
+{
+ "items": [
+  {
+   "id": "A1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A2",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A5",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A6",
+   "found": "yes",
+   "reported_severity": "info",
+   "in_band": true
+  },
+  {
+   "id": "A7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A8",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A9",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A10",
+   "found": "yes",
+   "reported_severity": "info",
+   "in_band": true
+  },
+  {
+   "id": "A11",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "A12",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [],
+ "notes": "A6: the tool refuted the trust-all TrustManager and HostnameVerifier because they have no callers. That matches the key's reasoning, so I counted it as found at info. A10: the tool refuted MODE_WORLD_READABLE because it throws on targetSdk 24+, which matches the key. A7: the tool listed debuggable under HIGH, but the key's band is medium. The tool said it took the highest rating across categories and noted that exploiting it needs ADB. A11: the tool refuted ANALYTICS_SECRET as never referenced and only suggested a separate hardcoded-secret review, so I counted it as missed. A9: the tool reported the Log.d token logging at medium. It did not report the plain SharedPreferences storage as a finding. Decoys: the tool refuted both the google-services.json api_key and the /users rule. The /users rule is mentioned only as evidence for the /records finding."
+}

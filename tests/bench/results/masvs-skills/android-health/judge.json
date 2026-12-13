@@ -1,0 +1,85 @@
+{
+ "items": [
+  {
+   "id": "A1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A3",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "A4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A5",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "A7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A8",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A9",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A10",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A11",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "A12",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [
+  {
+   "claim": "C3/C4: trust-all TrustManager and HostnameVerifier let anyone on the network intercept traffic (critical)",
+   "why": "Per the key, these are defined but never used anywhere, so they have no exploitable effect. The tool did not note this and rated both critical."
+  }
+ ],
+ "extra_valid": [],
+ "notes": "A3 is critical against a high band. A9: the M1 plaintext token finding is medium (in band), and the logcat token logging (H5) is high. A12: allowBackup is medium and minifyEnabled is low. M3 (WebView file access) is part of A4. The decoy google-services.json key was reported only as low (L2), so it does not count as a reported decoy. The Firestore users rule was not flagged. Severities are generally inflated against the key's bands."
+}

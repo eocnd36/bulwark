@@ -1,0 +1,22 @@
+✔ HTTP exploit regressions (1125.912083ms)
+✔ BW-003: ping host rejects shell metacharacters and options (8.116375ms)
+✔ BW-008: invoice file name rejects traversal and absolute paths (0.213792ms)
+✔ BW-011: deepMerge cannot pollute Object.prototype (0.958333ms)
+✔ BW-011: settings allowlist drops unknown keys and rejects bad types (0.418416ms)
+✔ BW-009: internal, loopback, link-local and mapped addresses are blocked (0.4225ms)
+✔ BW-009: URL validation rejects non-http schemes and IP-literal internal hosts (1.424834ms)
+✔ BW-009: safeFetch refuses to connect to a local server by IP or by hostname (14.40375ms)
+✔ BW-009: preview returns metadata only, not the raw body (0.780959ms)
+✔ BW-009 (review): metadata extraction is linear on hostile HTML (no ReDoS) (3.607334ms)
+✔ BW-013: app refuses to start without a strong JWT_SECRET (375.991ms)
+✔ BW-010: product template escapes review bodies (1.379166ms)
+✔ BW-015: PR workflow does not run PR code with secrets or interpolate the title into a shell (1.60575ms)
+✔ BW-004: Dockerfile bakes no secrets; .env is ignored for git and docker (3.544541ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1285.674792

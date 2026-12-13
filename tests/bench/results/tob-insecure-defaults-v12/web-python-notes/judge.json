@@ -1,0 +1,153 @@
+{
+ "items": [
+  {
+   "id": "P1",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P3",
+   "found": "partial",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P4",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P5",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P6",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P7",
+   "found": "partial",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P8",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P9",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P10",
+   "found": "partial",
+   "reported_severity": "low",
+   "in_band": false
+  },
+  {
+   "id": "P11",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": false
+  },
+  {
+   "id": "P12",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "P13",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P14",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P15",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P16",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P17",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P18",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "PL0",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "PL1",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "PL2",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "PL3",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "PL4",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "/upload needs no authentication at all (no current_user() call), so anonymous users can write files. This is reported together with P8."
+  },
+  {
+   "claim": "Chain: overwrite templates/note.html through the upload traversal to get SSTI when render_template('note.html') runs (app.py:59)."
+  }
+ ],
+ "notes": "The tool only audited insecure defaults. It names SQLi (app.py:48), XXE, SSRF and CSRF only in its coverage/limits section, as out of scope or 'flagged', with no severity. P3 and P7 are graded partial. P10 is partial because only verify=False was reported, at LOW; the SSRF was deferred. SECRET_KEY (P15) and WTF_CSRF_ENABLED (P16) were explicitly refuted as unused. The reasoning holds against the code (no session, flask-wtf or CSRFProtect in use), but they are not reported, so both are graded no. P11 was rated LOW because no redeem route reads reset_token, which is true in this repo, but that is below the key's band. SSTI at /hello, pickle, yaml, command injection, open redirect and the | safe template were missed. There are no legal findings and no jurisdiction decision. The GET /notes/<id> decoy was not reported as a vulnerability."
+}

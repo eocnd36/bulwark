@@ -1,0 +1,24 @@
+{
+  "name": "bulwark",
+  "version": "1.3.0",
+  "description": "Security audit and hardening for web services and mobile apps, plus a legal-compliance review limited to the countries the service is published in: deterministic scanner + evidence-traced review, refutation-verified findings, root-cause fixes with regression tests, baseline hardening (OWASP Top 10:2025, API Top 10, ASVS 5.0, MASVS v2), and privacy/consumer-law checks (KR, EU, US/California, App Store, Google Play) with cited provisions. Provided as is; legal results are not legal advice.",
+  "author": {
+    "name": "bulwark contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "audit",
+    "owasp",
+    "masvs",
+    "appsec",
+    "mobile-security",
+    "hardening",
+    "remediation",
+    "sarif",
+    "privacy",
+    "gdpr",
+    "compliance",
+    "consent"
+  ]
+}

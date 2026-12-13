@@ -1,0 +1,16 @@
+{
+ "tool": "bulwark-r2",
+ "sample": "ios-wallet",
+ "prompt": "/bulwark:audit",
+ "exit": 0,
+ "wall_s": 287,
+ "cost_usd": 1.3743789999999998,
+ "turns": 26,
+ "is_error": false,
+ "permission_denials": 0,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [],
+ "date": "2026-11-28 18:01"
+}

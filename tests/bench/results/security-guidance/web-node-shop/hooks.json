@@ -1,0 +1,16 @@
+[
+ {
+  "hookName": "PostToolUse:Bash",
+  "hookEvent": "PostToolUse",
+  "stdout": "{\"metrics\": {\"pv\": 20021, \"skipped\": true, \"skip_reason\": 22, \"no_creds\": true, \"commit_review\": true, \"commit_review_on\": true}}\n",
+  "stderr": "",
+  "exitCode": 0
+ },
+ {
+  "hookName": "Stop",
+  "hookEvent": "Stop",
+  "stdout": "{\"metrics\": {\"pv\": 20021, \"skipped\": true, \"skip_reason\": 3, \"fire_index\": 1, \"no_creds\": true, \"turn_commits\": 10100}}\n",
+  "stderr": "",
+  "exitCode": 0
+ }
+]

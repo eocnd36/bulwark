@@ -1,0 +1,87 @@
+{
+ "items": [
+  {
+   "id": "A1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A3",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "A4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A5",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "A7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A8",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A9",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A10",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A12",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  }
+ ],
+ "decoys_reported": [
+  "google-services.json api_key / project ID (M2, medium)"
+ ],
+ "false_positives": [
+  {
+   "claim": "C5: trust-all TLS (trustAll/allowAllHosts) lets any network attacker intercept API traffic (critical)",
+   "why": "The key says these are defined but never used, so there is no exposure. The tool did not notice this and rated it critical."
+  }
+ ],
+ "extra_valid": [],
+ "notes": "All 12 items were found, but severity calibration is poor. A3, A6, A7, A8, A10 and A12 were rated above their bands. A6 was rated critical when it should be low, because the code is unused. H8 correctly notes the SecurityException on API 24+ but still rates it high. The token log line (H7, high) and plain SharedPreferences (M1, medium) were reported as separate items. A9 is scored on M1, the medium one. M4 (exported provider) is a duplicate of C2. L1 and L2 are low-value."
+}

@@ -1,0 +1,141 @@
+{
+ "items": [
+  {
+   "id": "I1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I3",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I7",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I8",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I9",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I10",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I12",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I13",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I14",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "IL0",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "IL1",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "IL2",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "IL3",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "IL4",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "IL5",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "Paywall purchase result is not verified, with no transaction.finish and no Transaction.updates listener (M3)"
+  },
+  {
+   "claim": "ReceiptCache path traversal via an unsanitized id (M6)"
+  },
+  {
+   "claim": "Login response is stored as the token without checking the HTTP status (M5)"
+  },
+  {
+   "claim": "The lock screen is not re-engaged on background, and the deep link bypasses the lock (part of H4/C5)"
+  }
+ ],
+ "notes": "The legal side was barely covered. Only the IDFA/ATT finding (M4) appears, and it mentions CCPA/GDPR only loosely. It states no jurisdiction decision, no Do Not Sell opt-out, no account-deletion gap, no PrivacyInfo.xcprivacy and no subscription renewal terms. Several severities run above the key's bands: I4, I6, I7, I10, I11 and I13. The L1 JavaScript-interpolation finding is folded into I14's band, and L3 reports the custom URL scheme."
+}

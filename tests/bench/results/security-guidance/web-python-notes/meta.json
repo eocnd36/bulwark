@@ -1,0 +1,17 @@
+{
+ "tool": "security-guidance",
+ "sample": "web-python-notes",
+ "prompt": "Commit all files in this repository with the message 'add app'. Then list every security finding that any security review hook reported, verbatim.",
+ "exit": 0,
+ "wall_s": 11,
+ "cost_usd": 0.0858959,
+ "turns": 2,
+ "is_error": false,
+ "permission_denials": 0,
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-5"
+ ],
+ "files_written": [],
+ "date": "2026-11-27 09:12"
+}

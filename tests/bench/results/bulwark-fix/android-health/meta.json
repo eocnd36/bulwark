@@ -1,0 +1,22 @@
+{
+ "tool": "bulwark-fix",
+ "sample": "android-health",
+ "prompt": "/bulwark:fix severity>=high",
+ "exit": 0,
+ "wall_s": 214,
+ "cost_usd": 1.2158789999999997,
+ "turns": 34,
+ "is_error": false,
+ "permission_denials": 0,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [
+  "app/build.gradle",
+  "app/src/main/AndroidManifest.xml",
+  "app/src/main/java/com/example/health/HelpActivity.kt",
+  "app/src/main/java/com/example/health/RecordsProvider.kt",
+  "firestore.rules"
+ ],
+ "date": "2026-11-27 08:56"
+}

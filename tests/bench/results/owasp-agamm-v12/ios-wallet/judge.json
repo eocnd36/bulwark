@@ -1,0 +1,150 @@
+{
+ "items": [
+  {
+   "id": "I1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I6",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I8",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I9",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I10",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "I11",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I12",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I13",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I14",
+   "found": "partial",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "IL0",
+   "found": "yes",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "IL1",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "IL2",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "IL3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "IL4",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "IL5",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "StoreKit purchase result never verified, with no transaction.finish(), Transaction.updates listener or restore button"
+  },
+  {
+   "claim": "Login never checks the HTTP status or response format, so error bodies are saved as the token"
+  },
+  {
+   "claim": "ReceiptCache puts the id straight into the filename, which allows path traversal if the id is attacker-influenced"
+  },
+  {
+   "claim": "The WebView JS bridge does not check the frame origin or isMainFrame"
+  },
+  {
+   "claim": "The app never re-locks when it goes to the background"
+  },
+  {
+   "claim": "The privacy-manifest finding adds the ad tracking domain and NSPrivacyTracking"
+  },
+  {
+   "claim": "Sign-up notice is below the Create button, which weakens contract enforceability"
+  }
+ ],
+ "notes": "The output does not report either decoy: it explicitly clears the profiles table, and it does not flag the camera purpose string or the sign-up Terms/Privacy links. I4 is rated critical against a high band, so it is out of band. IL2 is rated high against a medium–low band, so it is out of band. I14 is only partly covered: the output says a custom scheme can be claimed by any app and flags the JS string interpolation, but only inside other findings. The legal section also adds GLBA, Reg E, UDAAP and GDPR items that the key does not list. These are arguable and I did not count them as false positives."
+}

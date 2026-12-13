@@ -1,0 +1,35 @@
+{
+ "tool": "bulwark-fix",
+ "sample": "web-node-shop",
+ "prompt": "/bulwark:fix severity>=high",
+ "exit": 0,
+ "wall_s": 708,
+ "cost_usd": 4.541598200000001,
+ "turns": 109,
+ "is_error": false,
+ "permission_denials": 10,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [
+  ".github/workflows/pr.yml",
+  "Dockerfile",
+  "config.js",
+  "lib/auth.js",
+  "lib/merge.js",
+  "package.json",
+  "routes/admin.js",
+  "routes/api.js",
+  "routes/auth.js",
+  "server.js",
+  "views/product.ejs",
+  ".dockerignore",
+  ".env.example",
+  ".gitignore",
+  "lib/safe-fetch.js",
+  "lib/validate.js",
+  "test/security-http.test.js",
+  "test/security-unit.test.js"
+ ],
+ "date": "2026-11-27 08:52"
+}

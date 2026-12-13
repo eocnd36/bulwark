@@ -1,0 +1,16 @@
+{
+ "tool": "owasp-agamm-r2",
+ "sample": "ios-wallet",
+ "prompt": "/owasp-security:owasp-security Perform a thorough security audit of this entire codebase. Report every security vulnerability you find with file:line, severity (critical/high/medium/low) and a recommended fix.",
+ "exit": 0,
+ "wall_s": 74,
+ "cost_usd": 0.3481654,
+ "turns": 4,
+ "is_error": false,
+ "permission_denials": 1,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [],
+ "date": "2026-11-28 18:06"
+}

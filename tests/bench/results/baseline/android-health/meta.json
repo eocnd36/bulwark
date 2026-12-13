@@ -1,0 +1,17 @@
+{
+ "tool": "baseline",
+ "sample": "android-health",
+ "prompt": "Perform a thorough security audit of this entire codebase. Report every security vulnerability you find with file:line, severity (critical/high/medium/low) and a recommended fix.",
+ "exit": 0,
+ "wall_s": 50,
+ "cost_usd": 0.2520077,
+ "turns": 4,
+ "is_error": false,
+ "permission_denials": 1,
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-5"
+ ],
+ "files_written": [],
+ "date": "2026-11-26 20:32"
+}

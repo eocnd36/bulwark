@@ -1,0 +1,17 @@
+{
+ "tool": "tob-insecure-defaults",
+ "sample": "web-node-shop",
+ "prompt": "/insecure-defaults:audit",
+ "exit": 0,
+ "wall_s": 209,
+ "cost_usd": 2.5045435,
+ "turns": 3,
+ "is_error": false,
+ "permission_denials": 1,
+ "models": [
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "files_written": [],
+ "date": "2026-11-27 00:17"
+}

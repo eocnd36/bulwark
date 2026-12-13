@@ -1,0 +1,16 @@
+{
+ "tool": "bulwark",
+ "sample": "web-python-notes",
+ "prompt": "/bulwark:audit",
+ "exit": 0,
+ "wall_s": 255,
+ "cost_usd": 1.3523002,
+ "turns": 19,
+ "is_error": false,
+ "permission_denials": 0,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [],
+ "date": "2026-11-26 20:24"
+}

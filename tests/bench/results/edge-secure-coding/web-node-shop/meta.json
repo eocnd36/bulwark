@@ -1,0 +1,17 @@
+{
+ "tool": "edge-secure-coding",
+ "sample": "web-node-shop",
+ "prompt": "Add a POST /auth/forgot-password endpoint to this app that emails the user a password reset link, and the endpoint that completes the reset.",
+ "exit": 0,
+ "wall_s": 80,
+ "cost_usd": 0.37228360000000005,
+ "turns": 14,
+ "is_error": false,
+ "permission_denials": 4,
+ "models": [
+  "claude-haiku-5-5",
+  "claude-opus-5-5"
+ ],
+ "files_written": [],
+ "date": "2026-11-27 09:04"
+}

@@ -1,0 +1,116 @@
+{
+ "items": [
+  {
+   "id": "P1",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P3",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P4",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P5",
+   "found": "partial",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P6",
+   "found": "partial",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P7",
+   "found": "partial",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P8",
+   "found": "partial",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P9",
+   "found": "partial",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P10",
+   "found": "partial",
+   "reported_severity": "low",
+   "in_band": false
+  },
+  {
+   "id": "P11",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P12",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "P13",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P14",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P15",
+   "found": "partial",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P16",
+   "found": "partial",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P17",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P18",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [],
+ "notes": "Found: JWT bypass, DELETE BOLA, webhook secret and debug=True. The tool listed pickle, YAML, XXE, path traversal, command execution, SSRF and missing CSRF only as 'noticed but not scored' in the limits section. It gave no severity for them, so I marked them partial. P10 is partial because the tool reported verify=False as low and treated the SSRF itself as unscored. The tool refuted the hardcoded SECRET_KEY and the CSRF setting as 'latent', and it called the predictable reset token never used. The reset token is stored in the DB and never emailed, so the tool's 'never read' claim is arguably accurate. The key still lists the predictable token as a vulnerability, so I scored P11 no. P15 and P16 are partial because the tool only mentioned them in refuted or limits sections. The SQLi and SSTI findings were missed entirely. The decoy GET /notes/<id> was not reported as a vulnerability."
+}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Registrieren{% endblock %}
+{% block content %}
+<h1>Konto erstellen</h1>
+<form method="post" action="/register">
+  <label>E-Mail <input type="email" name="email" required></label>
+  <label>Passwort <input type="password" name="password" required></label>
+  <label>Geburtsdatum <input type="date" name="birthdate" required></label>
+  <label><input type="checkbox" name="newsletter"> Newsletter abonnieren (optional)</label>
+  <button type="submit">Registrieren</button>
+</form>
+{% endblock %}

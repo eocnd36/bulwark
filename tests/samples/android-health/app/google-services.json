@@ -1,0 +1,4 @@
+{
+  "project_info": { "project_number": "123456789012", "project_id": "healthlog-prod" },
+  "client": [{ "api_key": [{ "current_key": "@@BW:GOOGLE_ANDROID_KEY@@" }] }]
+}

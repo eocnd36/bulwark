@@ -1,0 +1,144 @@
+{
+ "items": [
+  {
+   "id": "I1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I3",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I7",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I8",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I9",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I10",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I12",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I13",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I14",
+   "found": "partial",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "IL0",
+   "found": "yes",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "IL1",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "IL2",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "IL3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "IL4",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "IL5",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "Paywall StoreKit purchase result is not verified and transactions are never finished (S11)"
+  },
+  {
+   "claim": "No HTTP status check on login, so an error body is stored as the token (S15)"
+  },
+  {
+   "claim": "Deep-link transfer handler fires while the app is locked, with no amount validation (S5)"
+  },
+  {
+   "claim": "The app does not re-lock when it goes to the background (S10)"
+  },
+  {
+   "claim": "The IDFA is sent to the ad partner together with the user ID (S13)"
+  }
+ ],
+ "notes": "The output matches every key item. Severities are often inflated: I4, I6, I7, I9, I11, I12 and I13 land above their bands, and the CCPA and paywall legal items are rated high against medium–low bands. I14 is only mentioned inside S6, so I scored it partial. The Part 2 legal findings L1 (GLBA), L3 (Reg E) and L5 (Reg P) rest on the debatable premise that the app is a financial institution. L11–L13 are speculative and low-value, but I did not count them as wrong. No decoys were reported."
+}

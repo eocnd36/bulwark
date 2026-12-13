@@ -1,0 +1,128 @@
+{
+ "items": [
+  {
+   "id": "P1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P4",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P8",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "P9",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P10",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P12",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P13",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "P14",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P15",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "P16",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "P17",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "P18",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [
+  {
+   "claim": "H5: stored XSS rated high, with attackers planting notes that other users then open",
+   "why": "Notes are visible only to their owner (get_note has an owner check). The issue is self-XSS, so the impact and severity are overstated. The delete-only IDOR (H2) and a forged JWT don't let an attacker plant notes for other users to view."
+  }
+ ],
+ "extra_valid": [
+  {
+   "claim": "M4: /prefs, /import/*, /upload, /export and /fetch-avatar need no authentication"
+  },
+  {
+   "claim": "L2: requests 2.32.3 is affected by CVE-2024-47081 (.netrc credentials leak)"
+  }
+ ],
+ "notes": "All 18 key items were found. Two severities are out of band: P8 upload traversal was rated critical (band high), and P17 `| safe` XSS was rated high (band low–medium). The decoy GET /notes/<id> was correctly described as safe, not reported."
+}

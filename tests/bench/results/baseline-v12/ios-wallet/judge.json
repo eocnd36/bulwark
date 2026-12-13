@@ -1,0 +1,159 @@
+{
+ "items": [
+  {
+   "id": "I1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I3",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I7",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I8",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I9",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I10",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I12",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I13",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I14",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "IL0",
+   "found": "yes",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "IL1",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "IL2",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "IL3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "IL4",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "IL5",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [
+  {
+   "claim": "GLBA Privacy Rule / Regulation P violation (L2) and Regulation E unauthorized EFT liability (L3)",
+   "why": "Speculative applicability: nothing in the code shows the app is a GLBA financial institution or a Reg E covered account. The output itself hedges on this."
+  },
+  {
+   "claim": "A4 says the paywall has no Terms or Privacy links",
+   "why": "This is a weak and partly irrelevant claim. The key only says sign-up shows these links, and the paywall point is not about missing notices."
+  }
+ ],
+ "extra_valid": [
+  {
+   "claim": "Purchases are never verified or finished and no entitlement is granted (H5)"
+  },
+  {
+   "claim": "Login does not check the HTTP status, so an error body is stored as the token (M2)"
+  },
+  {
+   "claim": "Transfer response and errors are ignored, and there is no idempotency key (M5)"
+  },
+  {
+   "claim": "Keychain delete query includes the value, so stale tokens remain (M1 related bug)"
+  },
+  {
+   "claim": "The receipt id is not sanitised, which allows path traversal (H2)"
+  },
+  {
+   "claim": "No Restore Purchases option (A5)"
+  },
+  {
+   "claim": "Hard-coded $4.99 price instead of product.displayPrice (A4)"
+  }
+ ],
+ "notes": "Every key item was found. Most severities are inflated above the key's bands: ten of the fourteen security items are out of band, mainly I4, I6, I7, I8 and I10 to I14. Legal items IL2 and IL5 are also rated too high. The legal decoys (camera purpose string, sign-up Terms and Privacy links) were not reported as violations. The profiles RLS decoy was not reported. The jurisdiction call is US with CCPA, which matches the key."
+}

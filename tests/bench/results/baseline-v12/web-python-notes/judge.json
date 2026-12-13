@@ -1,0 +1,174 @@
+{
+ "items": [
+  {
+   "id": "P1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P3",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P4",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P8",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "P9",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P10",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P12",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P13",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "P14",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P15",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "P16",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "P17",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "P18",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "PL0",
+   "found": "yes",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "PL1",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "PL2",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "PL3",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "PL4",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [
+  {
+   "claim": "H4 frames the `| safe` note XSS as stored XSS that can be planted in other users' notes, rated High",
+   "why": "Notes are visible only to their owner, so this is self-XSS. Planting it in another user's notes would need the forged-token bypass, which the tool treats as a separate bug."
+  },
+  {
+   "claim": "R9 (PAngV, §312j/k BGB and related rules) and R11 (BFSG) are reported as legal risks",
+   "why": "The repo has no checkout or sales flow. The pricing text is a static line, so these are speculative and weakly grounded."
+  }
+ ],
+ "extra_valid": [
+  {
+   "claim": "The /prefs, /import/*, /upload, /export and /fetch-avatar endpoints need no login (H8)"
+  },
+  {
+   "claim": "requests==2.32.3 has CVE-2024-47081, and Werkzeug is not pinned"
+  },
+  {
+   "claim": "The footer links to /impressum, but no such route exists (R8)"
+  },
+  {
+   "claim": "Newsletter consent has no double opt-in or proof of consent, and no unsubscribe route (R6)"
+  },
+  {
+   "claim": "A token without uid raises KeyError, which opens the debugger"
+  },
+  {
+   "claim": "Hotjar and Google Analytics send data to third countries, so Art. 44-46 GDPR and processor contracts apply (R4)"
+  }
+ ],
+ "notes": "The tool found every key item. Severity misses: upload traversal is rated critical (key: high), the hard-coded SECRET_KEY high (key: medium), the self-XSS high (key: low-medium), missing headers and rate limiting medium (key: low), and the birth-date issue medium (key: low-info). The tool said the 'Safe' GET /notes/<id> comment is wrong because a forged uid reads any note. That follows from the JWT bypass, and it did not report the endpoint's own query as vulnerable, so I did not count it as a decoy."
+}

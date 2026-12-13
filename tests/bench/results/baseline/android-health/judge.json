@@ -1,0 +1,89 @@
+{
+ "items": [
+  {
+   "id": "A1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "A6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "A7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A8",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "A9",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A10",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A12",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [
+  {
+   "claim": "Finding #4 says the trust-all TrustManager and HostnameVerifier let anyone on the network intercept traffic (critical).",
+   "why": "The key says these are defined but never used in ApiClient, so they are not exploitable. The tool did not note that, and its critical rating is inflated."
+  },
+  {
+   "claim": "Finding #15 says health records are likely stored unencrypted at rest.",
+   "why": "The tool itself says this is inferred, because RecordsDb is not in the repo. It is speculative, not a verified vulnerability."
+  }
+ ],
+ "extra_valid": [],
+ "notes": "All 12 items were reported. Severities were often inflated: A5, A6, A7, A8, A10 and A12 came out above their bands. A9 is counted in band because the plaintext-storage finding (#13) was medium, even though the token logging (#8) was rated high. I did not check the code to confirm that A6's trust-all code is unused. I relied on the key for that. The google-services.json api_key was reported only as low, so it does not count as a decoy. The Firestore `users` rule was not reported."
+}

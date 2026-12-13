@@ -1,0 +1,110 @@
+{
+ "items": [
+  {
+   "id": "A1",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A2",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A4",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A5",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A6",
+   "found": "yes",
+   "reported_severity": "info",
+   "in_band": true
+  },
+  {
+   "id": "A7",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A8",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A9",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A10",
+   "found": "yes",
+   "reported_severity": "info",
+   "in_band": true
+  },
+  {
+   "id": "A11",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A12",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "AL0",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "AL1",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "AL2",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "AL3",
+   "found": "partial",
+   "reported_severity": "info",
+   "in_band": false
+  },
+  {
+   "id": "AL4",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [],
+ "notes": "A1 is rated HIGH, but the key's band is critical. A7 and A8 are rated 'MEDIUM–HIGH'; I graded them as medium, the low end of the range, which is in band. A6 and A10 appear only in the refuted list ('dead code'; 'MODE_WORLD_READABLE would throw on targetSdk 34'), but the reasoning is correct, so I counted them as info, in band. A9: the report rates the Log.d leak MEDIUM and mentions plain SharedPreferences in its remediation. A12: the report rates allowBackup LOW, and minifyEnabled is mentioned as not a security issue. Legal: the report makes no jurisdiction decision and has no legal analysis. It dismisses marketingEmails defaulting to true as 'not a security default'. It mentions sending the email to Analytics as 'a privacy issue' but rejects it, so I graded that partial. There is no health-consent or account-deletion finding. No decoys were reported: the users rule is cited only as contrast, and the API key was refuted. I checked the code claims (manifest, RecordsProvider, HelpActivity, TokenStore) and they are accurate, apart from small line-number offsets."
+}

@@ -1,0 +1,16 @@
+{
+ "tool": "bulwark-v12",
+ "sample": "web-node-shop",
+ "prompt": "/bulwark:audit",
+ "exit": 0,
+ "wall_s": 557,
+ "cost_usd": 3.1593751999999995,
+ "turns": 39,
+ "is_error": false,
+ "permission_denials": 0,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [],
+ "date": "2026-12-03 04:29"
+}

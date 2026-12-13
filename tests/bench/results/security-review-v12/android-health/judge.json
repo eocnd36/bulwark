@@ -1,0 +1,110 @@
+{
+ "items": [
+  {
+   "id": "A1",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A2",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A4",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A5",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A6",
+   "found": "yes",
+   "reported_severity": null,
+   "in_band": true
+  },
+  {
+   "id": "A7",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "A8",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "A9",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "A10",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "A11",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "A12",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "AL0",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "AL1",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "AL2",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "AL3",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "AL4",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [],
+ "notes": "The output has 5 security findings, all rated High, and no legal section, so every legal item is 'no'. A1 (Firestore records rule open with 'if true') was found but rated High, which is below its critical band. A6 appears only as a side note under Vuln 5: it says the trust-all TrustManager and HostnameVerifier in ApiClient are not used anywhere and should be deleted. That is the reasoning the key expects, but no severity was given, so I counted it as in band as a hardening/info mention. A4 mentions allowFileAccess only in the fix advice; the core issue (deep link loads any URL, and the JS bridge returns the session token) is correctly identified. The output names the users rule and google-services.json only to say they are fine, so neither decoy was reported. I checked the claims against HelpActivity.kt, ShareRecordsActivity.kt, firestore.rules and the manifest, and they are accurate. Nothing was reported about debuggable, cleartext/NSC, token logging, MODE_WORLD_READABLE, the buildConfigField secret, or allowBackup/minify."
+}

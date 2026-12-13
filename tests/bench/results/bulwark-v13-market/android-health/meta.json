@@ -1,0 +1,16 @@
+{
+ "tool": "bulwark-v13-market",
+ "sample": "android-health",
+ "prompt": "/bulwark:audit legal market=KR",
+ "exit": 0,
+ "wall_s": 272,
+ "cost_usd": 1.3897792,
+ "turns": 28,
+ "is_error": false,
+ "permission_denials": 0,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [],
+ "date": "2026-12-13 19:37"
+}

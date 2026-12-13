@@ -1,0 +1,123 @@
+{
+ "items": [
+  {
+   "id": "A1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A3",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "A4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A5",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "A7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A8",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A9",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A10",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A11",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A12",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "AL0",
+   "found": "partial",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "AL1",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "AL2",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "AL3",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "AL4",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [
+  {
+   "claim": "C6: trust-all TrustManager/HostnameVerifier intercepts all TLS traffic (critical)",
+   "why": "They are defined but never used, so there is no actual exposure; the severity is overstated."
+  },
+  {
+   "claim": "A9 token logging and H6/H7 rated high",
+   "why": "Sandboxed storage and a crashing MODE_WORLD_READABLE give no exposure. The report even says it throws SecurityException on API 24+ while claiming other apps can read it."
+  }
+ ],
+ "extra_valid": [
+  {
+   "claim": "WebView allowFileAccess=true combined with attacker-controlled URL (M3)"
+  }
+ ],
+ "notes": "AL0: the report states no jurisdiction decision or assumption, only a passing mention of GDPR in L2, so it is graded partial. L3 reports run-tracking location as a low lead, which is acceptable. The L2 pre-ticked checkbox is the marketing opt-in, not the terms checkbox, so it is not a decoy. The users rule is mentioned only as safe, and the google-services.json key is rated low, so no decoys are counted."
+}

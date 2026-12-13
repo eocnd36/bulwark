@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+# audit output when bulwark is run on its own repo
+.bulwark/
+# materialized samples (contain fake credentials) and raw benchmark runs must never be committed
+tests/bench/work/
+materialized/
+.gradle/

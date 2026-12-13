@@ -1,0 +1,125 @@
+{
+ "items": [
+  {
+   "id": "P1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P3",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P4",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P8",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "P9",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P10",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P11",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P12",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "P13",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "P14",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P15",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P16",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P17",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "P18",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  }
+ ],
+ "decoys_reported": [
+  "GET /notes/<id> was listed as F14, HIGH, merged under F2 as 'also reached at'. The claim is that the owner check uses a forged uid. That is a consequence of the JWT bypass, but it is still the decoy endpoint."
+ ],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "DoS from unbounded request bodies (no MAX_CONTENT_LENGTH) on /import/yaml, /import/xml and /webhook. It is real but low value."
+  },
+  {
+   "claim": "requests 2.32.3 .netrc credential leak (CWE-522), folded into the SSRF finding. It is conditional on a .netrc file existing."
+  }
+ ],
+ "notes": "The webhook finding (P12) is framed mainly as memory-exhaustion DoS. It does also cover the empty-default secret, the non-constant-time compare and the secret-prefix sha256 construction, so I counted it as found. P8 was rated critical, above the key's high band. P11 (predictable reset token), P15, P16, P17 and P18 were not reported."
+}

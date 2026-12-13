@@ -1,0 +1,131 @@
+{
+ "items": [
+  {
+   "id": "A1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A3",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "A4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A5",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A6",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A8",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A9",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A10",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "A11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A12",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "AL0",
+   "found": "yes",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "AL1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "AL2",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "AL3",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "AL4",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  }
+ ],
+ "decoys_reported": [
+  "Foreground run-tracking location reported as a medium privacy/legal violation (MEDIUM-5, compliance rows 8, 15)"
+ ],
+ "false_positives": [
+  {
+   "claim": "A6: trust-all TrustManager/HostnameVerifier reported as HIGH-3 (man-in-the-middle is trivial)",
+   "why": "The code is defined but never used. The tool admits there is no caller, yet still rates it high. The key expects low or hardening."
+  },
+  {
+   "claim": "Compliance row 5: privacy policy acceptance is bundled with the ToS in one checkbox, a high-severity GDPR violation",
+   "why": "The required terms checkbox is unchecked by default and gates sign-up. Treating it as a consent-bundling violation is a stretch."
+  }
+ ],
+ "extra_valid": [
+  {
+   "claim": "Analytics collection starts before consent (ePrivacy Art. 5(3))"
+  },
+  {
+   "claim": "No FLAG_SECURE and weak password-field hardening (low)"
+  },
+  {
+   "claim": "Missing Health Connect permission rationale activity (Play policy)"
+  }
+ ],
+ "notes": "All security and legal items were found, but severities are inflated. A3 is critical, A6/A7/A8 are high, and the legal items AL1, AL2 and AL4 are rated too high. The jurisdiction decision (AL0) is stated as a multi-region assumption (EU/UK, US, Canada) rather than a single one. No Korean law is cited. The users rule and the API key are correctly treated as non-issues (info only). A12 is graded on the allowBackup severity (medium); the minifyEnabled finding was low, which is in band."
+}

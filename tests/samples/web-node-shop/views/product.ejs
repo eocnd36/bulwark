@@ -1,0 +1,12 @@
+<%- include('partials/header', { title: product.name }) %>
+  <h1><%= product.name %></h1>
+  <p class="price"><%= product.price %> KRW</p>
+  <p><%= product.description %></p>
+  <h2>Reviews</h2>
+  <ul>
+  <% reviews.forEach(function (r) { %>
+    <li><%- r.body %></li>
+  <% }) %>
+  </ul>
+  <script src="/app.js"></script>
+<%- include('partials/footer') %>

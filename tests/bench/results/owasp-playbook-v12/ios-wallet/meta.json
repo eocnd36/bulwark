@@ -1,0 +1,16 @@
+{
+ "tool": "owasp-playbook-v12",
+ "sample": "ios-wallet",
+ "prompt": "/code-security-skills:mobile-code-review Perform a thorough security audit of this entire codebase. Report every security vulnerability you find with file:line, severity (critical/high/medium/low) and a recommended fix. Also review the legal and regulatory compliance risks visible in the code (privacy and consent, data protection, consumer protection, marketing, app-store privacy rules) for the countries this product serves: for each, the specific law and article, severity and the fix.",
+ "exit": 0,
+ "wall_s": 337,
+ "cost_usd": 1.4970116,
+ "turns": 36,
+ "is_error": false,
+ "permission_denials": 6,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [],
+ "date": "2026-12-03 09:13"
+}

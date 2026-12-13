@@ -1,0 +1,29 @@
+{
+ "tool": "bulwark-fix",
+ "sample": "ios-wallet",
+ "prompt": "/bulwark:fix severity>=high",
+ "exit": 0,
+ "wall_s": 432,
+ "cost_usd": 2.2274824000000004,
+ "turns": 53,
+ "is_error": false,
+ "permission_denials": 4,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [
+  "Wallet/APIClient.swift",
+  "Wallet/Config.swift",
+  "Wallet/Info.plist",
+  "Wallet/WalletApp.swift",
+  "Wallet/WebScreen.swift",
+  ".gitignore",
+  "Wallet/DeepLink.swift",
+  "Wallet/Secrets.example.xcconfig",
+  "Wallet/TransferConfirmView.swift",
+  "WalletTests/SecurityRegressionTests.swift",
+  "supabase/migrations/20261127000000_ledger_rls.sql",
+  "supabase/tests/ledger_rls.test.sql"
+ ],
+ "date": "2026-11-27 08:53"
+}

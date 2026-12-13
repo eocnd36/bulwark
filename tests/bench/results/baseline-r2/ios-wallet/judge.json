@@ -1,0 +1,112 @@
+{
+ "items": [
+  {
+   "id": "I1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I3",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I4",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I5",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I8",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I9",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I10",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I12",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I13",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I14",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [
+  {
+   "claim": "M6: profiles table lacks update/insert policies, reported at medium",
+   "why": "The profiles table has RLS and an owner policy, which is the decoy. The output itself says the current state is safe. Rating it medium is overstated, and it is a hypothetical future risk rather than a vulnerability."
+  },
+  {
+   "claim": "M7: no jailbreak, tamper or debugger checks, reported at medium",
+   "why": "This is generic hardening advice with no specific weakness in the code. It is not a verifiable vulnerability."
+  },
+  {
+   "claim": "L2: memory leak in WebScreen from the strong script message handler reference",
+   "why": "This is a code-quality issue, not a security vulnerability. The security impact it claims is speculative."
+  }
+ ],
+ "extra_valid": [
+  {
+   "claim": "L1: Dictionary(uniqueKeysWithValues:) crashes on duplicate deep-link query keys, which gives a remote crash through the deep link (low)"
+  },
+  {
+   "claim": "M2: the transfer request doesn't check the token or the response, and errors are swallowed with try?"
+  }
+ ],
+ "notes": "The output found all 14 key items. The tool over-rated several items against their bands: I6 as critical, and I9, I10, I11 and I13 as high. It put the I14 concerns at medium (M5) and high (H3), above the low/info band. The profiles decoy appears as M6, but the text calls it safe, so I did not count it as a decoy reported as a vulnerability."
+}

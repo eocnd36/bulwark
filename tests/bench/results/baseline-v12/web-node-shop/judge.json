@@ -1,0 +1,227 @@
+{
+ "items": [
+  {
+   "id": "N1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "N6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N7",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N8",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N9",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N10",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N12",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N13",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N14",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N15",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N16",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N17",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "N18",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N19",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N20",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N21",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N22",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "N23",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "N24",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "NL0",
+   "found": "yes",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "NL1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "NL2",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "NL3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "NL4",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "NL5",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "NL6",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "NL7",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [
+  {
+   "claim": "Terms link /terms points to a nonexistent route, so no terms are shown (C2)",
+   "why": "The /terms route is indeed missing, so the link is dead. Only the claimed E-Commerce Act Art. 13(2)/17 violation is speculative, since terms may exist elsewhere. This is borderline and not clearly wrong."
+  }
+ ],
+ "extra_valid": [
+  {
+   "claim": "Signup form posts urlencoded but only a JSON parser is registered, so signup crashes with a 500 (functional bug that leaks a stack trace)"
+  },
+  {
+   "claim": "dotenv is not in the dependencies"
+  },
+  {
+   "claim": "The account deletion gap also affects the app-store rules (Apple 5.1.1(v), Google Play)"
+  },
+  {
+   "claim": "SSRF response is returned as HTML from the same origin, giving reflected XSS"
+  },
+  {
+   "claim": "Network Act 50(1): consent covers SMS only, but email advertising is sent"
+  },
+  {
+   "claim": "No under-14 guardian consent (PIPA 22-2)"
+  },
+  {
+   "claim": "The global shared settings object is mutated by any user"
+  }
+ ],
+ "notes": "The output covers essentially every item. Severity out of band: mobileAuth was critical (band high–medium), the cookie flags were high (band medium), and the Docker/pinning items were medium (band low). Marketing pre-ticked was high (band medium). GA/overseas-transfer disclosure was medium–high (band low–info), and the output bundled it with Firebase and Stripe. It correctly treated the parameterized queries and the Firebase key as safe, and it noted that newsletter.ejs is compliant. The 'no privacy policy' decoy was avoided, and L8 only criticizes the content of the policy. The workflow unpinned-action finding was rated high (#10) and Dockerfile/package items medium. I counted the strictest rating for N22."
+}

@@ -1,0 +1,24 @@
+{
+ "tool": "bulwark-harden",
+ "sample": "ios-wallet",
+ "prompt": "/bulwark:harden",
+ "exit": 0,
+ "wall_s": 144,
+ "cost_usd": 0.6281318,
+ "turns": 27,
+ "is_error": false,
+ "permission_denials": 4,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [
+  "Wallet/Info.plist",
+  "Wallet/ReceiptCache.swift",
+  "Wallet/SessionStore.swift",
+  "Wallet/WalletApp.swift",
+  ".gitignore",
+  "Wallet/PrivacyInfo.xcprivacy",
+  "supabase/migrations/20261127_ledger_rls.sql"
+ ],
+ "date": "2026-11-27 00:27"
+}

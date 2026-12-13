@@ -1,0 +1,16 @@
+{
+ "tool": "edge-harden-plan",
+ "sample": "web-node-shop",
+ "prompt": "/bulwark:harden --plan-only",
+ "exit": 0,
+ "wall_s": 80,
+ "cost_usd": 0.46663760000000004,
+ "turns": 10,
+ "is_error": false,
+ "permission_denials": 0,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [],
+ "date": "2026-11-27 09:03"
+}

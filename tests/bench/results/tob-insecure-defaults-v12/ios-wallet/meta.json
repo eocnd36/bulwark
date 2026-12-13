@@ -1,0 +1,17 @@
+{
+ "tool": "tob-insecure-defaults-v12",
+ "sample": "ios-wallet",
+ "prompt": "/insecure-defaults:audit",
+ "exit": 0,
+ "wall_s": 158,
+ "cost_usd": 2.0850074999999997,
+ "turns": 3,
+ "is_error": false,
+ "permission_denials": 1,
+ "models": [
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "files_written": [],
+ "date": "2026-12-10 09:50"
+}

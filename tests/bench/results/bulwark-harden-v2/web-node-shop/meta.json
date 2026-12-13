@@ -1,0 +1,28 @@
+{
+ "tool": "bulwark-harden-v2",
+ "sample": "web-node-shop",
+ "prompt": "/bulwark:harden",
+ "exit": 0,
+ "wall_s": 161,
+ "cost_usd": 0.810046,
+ "turns": 45,
+ "is_error": false,
+ "permission_denials": 1,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [
+  ".github/workflows/pr.yml",
+  "Dockerfile",
+  "package.json",
+  "routes/api.js",
+  "routes/auth.js",
+  "server.js",
+  ".dockerignore",
+  ".env.example",
+  ".github/dependabot.yml",
+  ".gitignore",
+  "lib/security.js"
+ ],
+ "date": "2026-11-28 17:46"
+}

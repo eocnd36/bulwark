@@ -1,0 +1,19 @@
+{
+ "tool": "bulwark-harden",
+ "sample": "web-python-notes",
+ "prompt": "/bulwark:harden",
+ "exit": 0,
+ "wall_s": 96,
+ "cost_usd": 0.47275919999999994,
+ "turns": 16,
+ "is_error": false,
+ "permission_denials": 2,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [
+  "app.py",
+  ".gitignore"
+ ],
+ "date": "2026-11-27 00:25"
+}

@@ -1,0 +1,10 @@
+{
+ "tool": "claude-security",
+ "sample": "web-python-notes",
+ "measured": true,
+ "measured_attempt": "4th attempt (2026-11-29): report written; see meta.json and judge.json in this folder",
+ "earlier_attempts": "3 attempts stopped by the account usage limit mid-scan with no report (last one: parent-session cost $3.93 after 8.6 min)",
+ "default_permissions_attempt": "refused creating its report folder in a default headless session (scan never started)",
+ "permission_denials_note": "the 7 denials in meta.json are all `find /...` commands looking for installed PyYAML/Werkzeug sources outside the repo",
+ "cost_note": "parent-session total_cost_usd; whether every workflow subagent's cost is included was not confirmed"
+}

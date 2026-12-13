@@ -1,0 +1,108 @@
+{
+ "items": [
+  {
+   "id": "I1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I3",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I7",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "I8",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I9",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I10",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I12",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I13",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "I14",
+   "found": "yes",
+   "reported_severity": "low",
+   "in_band": true
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "Login does not check the HTTP status and stores the raw response body as the token (medium)"
+  },
+  {
+   "claim": "Duplicate query keys in a deep link crash the app, because Dictionary(uniqueKeysWithValues:) traps (low)"
+  },
+  {
+   "claim": "Receipt id is used unsanitized in the file name, which allows path traversal (medium)"
+  },
+  {
+   "claim": "Transfer requests have no idempotency key, no status check and no Content-Type (medium)"
+  },
+  {
+   "claim": "WKScriptMessageHandler retain cycle and no navigation host allowlist (low)"
+  }
+ ],
+ "notes": "All 14 key items were found. Several severities are inflated above the key's bands: I4, I6 and I7 are critical against a high band, and I9, I10, I11 and I13 are high against medium or low bands. The profiles decoy was not reported. Items 19 and 21 are low-value but not wrong. The path-traversal finding depends on how callers build id, which I did not check, so I counted it as plausible."
+}

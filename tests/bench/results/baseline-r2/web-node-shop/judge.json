@@ -1,0 +1,171 @@
+{
+ "items": [
+  {
+   "id": "N1",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N2",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N3",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N5",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "N6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N7",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "N8",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "N9",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N10",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N12",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "N13",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "N14",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N15",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "N16",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N17",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "N18",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N19",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N20",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N21",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N22",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "N23",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "N24",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [
+  {
+   "claim": "DOM XSS via #welcome= in public/app.js reported as high severity",
+   "why": "The sink requires a #banner element, which no view contains, so it is currently unreachable. The tool didn't note this."
+  },
+  {
+   "claim": "AWS access key ID in config.js reported as critical",
+   "why": "The key says a lone access key ID with no secret key is low–medium."
+  }
+ ],
+ "extra_valid": [
+  {
+   "claim": "COPY . . with no .dockerignore copies .env and .git into the image"
+  },
+  {
+   "claim": "Admin endpoint returns password hashes (separate from the header-trust issue)"
+  },
+  {
+   "claim": "No request body size limit set explicitly (minor)"
+  }
+ ],
+ "notes": "Coverage is complete: all 24 items found, and no decoys were reported as vulnerabilities. The severities are inflated for several items. N5, N7, N12 and N13 are critical, which is above their bands. N15 and N17 are high. N22 is high because the @main action pin is rated high. N23 is medium. The Firebase key was correctly called not a vulnerability. N24 was merged into a few items: no security headers, 30-day tokens without revocation, and the CSRF mention under CORS. N20's critical rating applies to the Stripe key and DB password, and it is in band for that part. The AWS key ID was rated critical, which is out of its own band. Item #28 on token longevity is rated medium and is valid."
+}

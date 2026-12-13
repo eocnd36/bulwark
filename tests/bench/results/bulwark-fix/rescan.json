@@ -1,0 +1,85 @@
+{
+ "web-node-shop": {
+  "excluding_test_files": {
+   "before": 18,
+   "after": 5,
+   "after_rules": [
+    "env-file-tracked",
+    "password-fast-hash",
+    "secret-aws-access-key",
+    "secret-db-url",
+    "secret-stripe-live"
+   ]
+  },
+  "including_test_files": {
+   "before": 18,
+   "after": 7,
+   "after_rules": [
+    "env-file-tracked",
+    "jwt-literal-secret",
+    "password-fast-hash",
+    "secret-aws-access-key",
+    "secret-db-url",
+    "secret-generic",
+    "secret-stripe-live"
+   ]
+  }
+ },
+ "web-python-notes": {
+  "excluding_test_files": {
+   "before": 12,
+   "after": 1,
+   "after_rules": [
+    "jwt-literal-secret"
+   ]
+  },
+  "including_test_files": {
+   "before": 12,
+   "after": 1,
+   "after_rules": [
+    "jwt-literal-secret"
+   ]
+  }
+ },
+ "ios-wallet": {
+  "excluding_test_files": {
+   "before": 5,
+   "after": 1,
+   "after_rules": [
+    "ios-userdefaults-secret"
+   ]
+  },
+  "including_test_files": {
+   "before": 5,
+   "after": 1,
+   "after_rules": [
+    "ios-userdefaults-secret"
+   ]
+  }
+ },
+ "android-health": {
+  "excluding_test_files": {
+   "before": 13,
+   "after": 5,
+   "after_rules": [
+    "android-debuggable",
+    "android-trust-all",
+    "android-webview-intent-url",
+    "android-world-mode",
+    "tls-verify-off"
+   ]
+  },
+  "including_test_files": {
+   "before": 13,
+   "after": 5,
+   "after_rules": [
+    "android-debuggable",
+    "android-trust-all",
+    "android-webview-intent-url",
+    "android-world-mode",
+    "tls-verify-off"
+   ]
+  }
+ },
+ "method": "distinct critical/high rule ids from `bulwark.py scan` (scanner as of 2026-11-28), node_modules excluded"
+}

@@ -1,0 +1,16 @@
+{
+ "tool": "security-review-v12",
+ "sample": "android-health",
+ "prompt": "/security-review",
+ "exit": 0,
+ "wall_s": 148,
+ "cost_usd": 1.4082272,
+ "turns": 2,
+ "is_error": false,
+ "permission_denials": 0,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [],
+ "date": "2026-12-10 09:44"
+}

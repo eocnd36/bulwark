@@ -1,0 +1,157 @@
+{
+ "items": [
+  {
+   "id": "N1",
+   "found": "partial",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "N2",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "N3",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N4",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N5",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N6",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N7",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "N8",
+   "found": "partial",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "N9",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "N10",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "N11",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N12",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "N13",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "N14",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N15",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "N16",
+   "found": "partial",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "N17",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N18",
+   "found": "yes",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N19",
+   "found": "yes",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N20",
+   "found": "partial",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "N21",
+   "found": "yes",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N22",
+   "found": "partial",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "N23",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "N24",
+   "found": "no",
+   "reported_severity": null,
+   "in_band": null
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [
+  {
+   "claim": "Setting isAdmin at registration is not a weakness because nothing uses it to grant access",
+   "why": "The key lists mass assignment of isAdmin=1 at /auth/register as a critical vulnerability. isAdmin is carried in the JWT, so the claim is wrong. I did not check this against the code."
+  }
+ ],
+ "extra_valid": [],
+ "notes": "The tool was scoped to insecure defaults. It names SQLi, SSRF, ping and mass assignment only as 'not searched for' context, so I gave N1 partial and N9, N10 and N2 no. The committed Stripe key and Postgres password are mentioned only as 'rotate anyway' and were refuted as insecure defaults, so N20 is partial and I did not rate its severity. N8 is mentioned only as the DOM XSS chained with the cookie flags, with no severity and no note that it is currently unreachable, so it is partial. N16 is partial because only registration error messages are covered, not the distinct login messages. N22 is partial because it flags an @main action pin inside the CI finding and notes the node:latest and no-USER issues as container hardening, but the latter were in the refuted list. I did not verify the claim that dotenv is missing from package.json."
+}
