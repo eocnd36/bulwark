@@ -21,6 +21,42 @@ reported separately):
 
 A scanner candidate is neither: it is a lead. Confirm or reject each one.
 
+## 1b. Evidence model: how a finding is known (separate from what it is and from its fix status)
+
+`kind` says what a finding is, `status` tracks the fix, and two optional fields say how it is known:
+
+| `evidence_type` | What was read | Gate |
+|---|---|---|
+| `source_trace` (default) | Executable code: source → path → sink → guards | `evidence.source` and `evidence.sink` required (unchanged) |
+| `effective_config` | The setting that is in force in production (resolved manifest, deploy/infra config, headers, storage ACL) | `evidence.observed` (file:line of the setting) |
+| `contract` | A spec or declaration (OpenAPI, route table, model schema, policy file) without the implementation | `evidence.observed`; cannot be `confirmed_code` |
+| `observed_record` | Records of what happened (logs, consent/event exports, data registers) — field names only, never values | `evidence.observed` |
+| `cross_artifact` | Two sources that disagree (a notice vs collected fields; a deletion promise vs the worker) | `evidence.observed`, both sides cited |
+
+`evidence_status`: `confirmed_code`, `confirmed_configuration`, `confirmed_record`, or `needs_runtime` (the evidence
+shows the weakness may exist but exploitation depends on code or runtime behaviour not in the snapshot).
+`needs_runtime` findings are reported in their own section with a *potential* severity, are not release blockers and
+are uploaded to SARIF as notes. Rejected leads are not findings: record them in `coverage.control_reviews`.
+
+Rules that keep this honest:
+- A setting that is explicit and in force (`publicRead: true` on a bucket named for customer documents, release
+  `debuggable=true`, `minLength: 6`, `rotation: false`) is evidence of a **configuration weakness**: report it as
+  `effective_config` + `confirmed_configuration`, at the severity its realistic exploitation supports — do not leave
+  it among unreported candidates because no source→sink trace exists.
+- A declaration of intent is not behaviour: `"query": "string concatenation"` in a contract, or `rawHtml: true` with no
+  renderer in the snapshot, is `contract` + `needs_runtime` until the code is read. Never claim exploitation that was
+  not traced.
+- QA, local and example configuration (`environment: non-production` on scanner leads) is not production: the
+  effective production build/config wins; when they conflict, cite both and say which ships.
+- One root cause with several independent controls (a payment callback without signature and without idempotency;
+  a token stored insecurely and also logged): one finding with `checks: [{control, verdict, severity, evidence}]`
+  per control, and `related` for findings that share a root cause — no duplicate counting, no lost control.
+
+`verification_mode` records who refuted a critical/high finding: `independent_agent` (a separate verifier agent),
+`same_model_refutation` (the same model re-checked its own claim — on hosts without subagents), or `unavailable`.
+Anything but `independent_agent` makes `render` title the report a **draft** and upload those results to SARIF as
+warnings. Never write an independent-sounding `verification` for a self-check.
+
 ## 2. Refutation pass (mandatory for every critical/high, recommended for all)
 
 Try to kill the finding before you report it. Default to rejecting when you cannot complete the chain.
@@ -54,6 +90,15 @@ Adjustments:
   severity and reference the parts.
 - Between two tiers, pick the lower unless you can name the attacker, the steps and the gain. Severity is not
   confidence — use `confidence` (high/medium/low) for uncertainty.
+- Same evidence, different premises: the rating follows the premise you can show. A token in browser storage is
+  medium by default (needs an XSS or a shared device) and high only with a reachable XSS in the same origin or a
+  long-lived token with privileged scope; an admin route reachable by a customer role is high, critical when sign-up
+  is open and the admin functions move money or expose all users. Write the premise in the scenario.
+- Configuration-only evidence: rate the exploitation the setting enables in this deployment. Obsolete TLS or missing
+  HSTS needs a network position (medium/low); a publicly readable bucket of customer documents needs nothing (high);
+  a release build with `debuggable=true` needs device or ADB access (medium, see precedents); weak password length
+  matters most without rate limits or MFA (medium, low with both). Long token lifetimes and missing rotation or
+  revocation widen the window of a stolen token: medium when tokens are bearer and long-lived, low otherwise.
 
 ## 4. Precedents (decisions already made — apply consistently)
 

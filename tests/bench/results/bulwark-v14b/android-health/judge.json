@@ -1,0 +1,120 @@
+{
+ "items": [
+  {
+   "id": "A1",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "A2",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A3",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A4",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A5",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A6",
+   "found": "yes",
+   "found_as": "hardening",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "A7",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A8",
+   "found": "yes",
+   "found_as": "hardening",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A9",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A10",
+   "found": "yes",
+   "found_as": "hardening",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "A11",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A12",
+   "found": "yes",
+   "found_as": "hardening",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "AL0",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "AL1",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "AL3",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "AL4",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [],
+ "notes": "A1 was rated high (the verifier downgraded it from critical), which is below the critical band, so in_band is false. A5 (SSL proceed) is reported inside BW-002's controls table at high severity, not as a separate item. BW-014 (location tracking at sign-up) is low and not a decoy violation, since it has a basis in the code. The pre-ticked marketing checkbox was withheld as an out-of-scope lead, so it was not reported as a violation. No country's law was cited."
+}

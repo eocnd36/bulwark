@@ -57,6 +57,15 @@ KINDS = {"vulnerability", "hardening", "legal"}
 KIND_ORDER = {"vulnerability": 0, "legal": 1, "hardening": 2}
 STATUSES = {"open", "fixed", "accepted-risk", "false-positive", "needs-manual"}
 CONFS = {"high", "medium", "low"}
+# Evidence model (independent axes: kind = what it is, evidence = how it is known, status = fix lifecycle)
+EVIDENCE_TYPES = {"source_trace", "effective_config", "contract", "observed_record", "cross_artifact"}
+EVIDENCE_STATUSES = {"confirmed_code", "confirmed_configuration", "confirmed_record", "needs_runtime"}
+VERIFICATION_MODES = {"independent_agent", "same_model_refutation", "unavailable"}
+CHECK_VERDICTS = {"fail", "pass", "needs_runtime", "not_reviewed"}
+REVIEW_VERDICTS = {"pass", "rejected", "not_reviewed", "conditional"}
+SCANNER_STATUSES = {"ran", "not_run", "failed"}
+SOURCE_TYPES = {"statute", "enforcement_decree", "regulation", "guideline", "store_policy", "license", "case_law"}
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 # ----------------------------------------------------------------- file walking
@@ -322,6 +331,10 @@ def cand(rule, rel, line, snippet, **extra):
 def mk(id, title, sev, conf, cwe, std, kind="vulnerability", hint="", juris=None):
     return {"id": id, "title": title, "sev": sev, "conf": conf, "cwe": cwe, "std": std, "kind": kind, "hint": hint,
             "juris": juris}
+
+
+import structured  # noqa: E402  (configuration values, notice-vs-collection, license inventories)
+structured.init_rules(mk)
 
 
 def jwt_role(token):
@@ -711,6 +724,8 @@ _S = [
     ("CN", "legal-text", 3, r"个人信息保护法"),
 ]
 JURIS_SIGNALS = [(j, k, w, re.compile(rx)) for j, k, w, rx in _S]
+STORE_LISTING_APPLE = re.compile(r"apps\.apple\.com/[\w-]*/?app/|itms-apps://|itunes\.apple\.com/app/")
+STORE_LISTING_PLAY = re.compile(r"play\.google\.com/store/apps/details\?id=|market://details\?id=")
 DEV_STRING = re.compile(r"\bthrow\b|\braise\b|\b\w*(?:Error|Exception)\(|console\.|\blog(?:ger)?\.\w+\(|\bLog\.[a-z]\(|\bprint(?:ln)?\(|\bNSLog\(|\bassert|\bfatalError\(")
 JURIS_PATH = [
     ("KR", "ui-language", 2, re.compile(r"(^|/)(values-ko(-rKR)?|ko\.lproj|ko-KR|ko_KR|locales?/ko|fastlane/metadata/(android/)?ko(-KR)?)(/|\.|$)")),
@@ -739,7 +754,7 @@ def jurisdiction(root, excludes=(), market=None):
 
     market: codes the user specified (overrides the signals, which are still listed)."""
     root = os.path.abspath(root)
-    signals, seen, platforms = [], set(), set()
+    signals, seen, platforms, listed = [], set(), set(), set()
     for full in walk(root, excludes):
         rel = os.path.relpath(full, root).replace(os.sep, "/")
         base = os.path.basename(full)
@@ -748,6 +763,10 @@ def jurisdiction(root, excludes=(), market=None):
             platforms.add("APPLE")
         if base == "AndroidManifest.xml":
             platforms.add("GOOGLE-PLAY")
+        if re.search(r"(^|/)fastlane/metadata/android(/|$)", rel):
+            listed.add("GOOGLE-PLAY")
+        elif re.search(r"(^|/)fastlane/metadata(/|$)", rel):
+            listed.add("APPLE")
         for j, k, w, rx in JURIS_PATH:
             if (j, k) not in seen and rx.search(rel):
                 seen.add((j, k))
@@ -773,6 +792,10 @@ def jurisdiction(root, excludes=(), market=None):
             if len(line) > 2000 or line.lstrip().startswith(COMMENT_PREFIXES):
                 continue
             dev_line = DEV_STRING.search(line)  # errors/logs are the developer's language, not the user's
+            if STORE_LISTING_APPLE.search(line):
+                listed.add("APPLE")
+            if STORE_LISTING_PLAY.search(line):
+                listed.add("GOOGLE-PLAY")
             for j, k, w, rx in JURIS_SIGNALS:
                 if dev_line and k == "ui-text":
                     continue
@@ -798,7 +821,9 @@ def jurisdiction(root, excludes=(), market=None):
             "undetermined": "No market reached the threshold: no country's law is applied, only store policies. Ask the "
                             "user for the markets, or rerun with --market CODE[,CODE]."}[decision]
     return {"decision": decision, "markets": sorted(markets), "applied": applied, "not_covered": not_covered,
-            "platforms": sorted(platforms), "scores": dict(sorted(scores.items())), "threshold": JURIS_THRESHOLD,
+            "platforms": sorted(platforms),
+            # app code alone doesn't prove the app ships in that store: findings stay conditional until a listing is known
+            "platform_evidence": {p: ("store-listing" if p in listed else "code") for p in sorted(platforms)}, "scores": dict(sorted(scores.items())), "threshold": JURIS_THRESHOLD,
             "signals": sorted(signals, key=lambda s_: (s_["jurisdiction"], -s_["weight"])), "note": note}
 
 
@@ -949,7 +974,7 @@ def changed_files(root, ref):
 
 def scan(root, only=None, excludes=(), max_per_rule=40, market=None):
     root = os.path.abspath(root)
-    out, sql_files, facts = [], [], {}
+    out, sql_files, facts, passed = [], [], {}, []
     supabase = os.path.isdir(os.path.join(root, "supabase"))
     nfiles = 0
     for full in walk(root, excludes, only):
@@ -969,6 +994,10 @@ def scan(root, only=None, excludes=(), max_per_rule=40, market=None):
             scan_generic_secrets(rel, text, out)
         scan_rules(rel, base, e, text, CODE_RULES + CONFIG_RULES + LEGAL_RULES, out)
         legal_facts(rel, base, e, text, facts)
+        if not is_test(rel):
+            structured.check_config(rel, e, text, out, passed, cand, mk)
+            structured.check_licenses(rel, base, e, text, out, passed, cand)
+        structured.notice_facts(rel, base, e, text, facts)
         if base == "AndroidManifest.xml":
             check_manifest(rel, full, root, out)
         elif base.endswith(".xml") and "network_security_config" in base:
@@ -1014,8 +1043,9 @@ def scan(root, only=None, excludes=(), max_per_rule=40, market=None):
     juris = jurisdiction(root, excludes, market)
     if only is None:  # absence checks need the whole project
         check_legal(facts, juris, out)
+        structured.check_notice_gap(facts, out, passed, cand)
     # Only the law of the published markets (and the stores the app ships to) is in scope: other leads are withheld
-    in_scope = set(juris["applied"]) | set(juris["platforms"])
+    in_scope = set(juris["applied"]) | set(juris["platforms"]) | {"LICENSE"}  # licenses are contracts, not national law
     withheld, kept = {}, []
     for c in out:
         if c["kind"] == "legal":
@@ -1050,9 +1080,11 @@ def scan(root, only=None, excludes=(), max_per_rule=40, market=None):
         by_sev[c["severity"]] = by_sev.get(c["severity"], 0) + 1
     return {"root": root, "files_scanned": nfiles, "candidates_total": len(uniq), "by_severity": by_sev,
             "truncated_rules": truncated,
-            "jurisdiction": dict({k: juris[k] for k in ("decision", "markets", "applied", "not_covered", "platforms", "scores", "note")},
+            "jurisdiction": dict({k: juris[k] for k in ("decision", "markets", "applied", "not_covered", "platforms", "platform_evidence",
+                                                        "scores", "note")},
                                  legal_leads_out_of_scope=withheld),
             "legal_project_checks": "ran" if only is None else "skipped (scoped scan: absence checks need the whole project)",
+            "passed_checks": passed[:200],
             "note": "Candidates are unverified leads. Trace source->sink and check guards before reporting.",
             "candidates": uniq}
 
@@ -1094,18 +1126,27 @@ def validate(doc):
             errs.append("%s: location.file required" % where)
         if f.get("kind") == "legal":
             errs += validate_legal(f, where)
+        errs += validate_evidence_model(f, where)
         if f.get("kind") == "vulnerability":
             ev = f.get("evidence") if isinstance(f.get("evidence"), dict) else {}
-            for k in ("source", "sink"):
-                if not ev.get(k):
-                    errs.append("%s: vulnerability needs evidence.%s (file:line)" % (where, k))
+            if f.get("evidence_type", "source_trace") == "source_trace":
+                for k in ("source", "sink"):
+                    if not ev.get(k):
+                        errs.append("%s: vulnerability needs evidence.%s (file:line)" % (where, k))
+            elif not ev.get("observed"):
+                errs.append("%s: %s evidence needs evidence.observed (file:line of the setting/record)" % (where, f["evidence_type"]))
             if not f.get("scenario"):
                 errs.append("%s: vulnerability needs an attack 'scenario'" % where)
             if f.get("severity") == "info":
                 errs.append("%s: a vulnerability cannot be 'info' (use kind=hardening)" % where)
-            if f.get("severity") in ("critical", "high") and not f.get("verification"):
+            if f.get("severity") in ("critical", "high") and not f.get("verification") and f.get("evidence_status") != "needs_runtime":
                 errs.append("%s: critical/high vulnerability needs 'verification' (independent verifier verdict + reasoning)" % where)
     meta = doc.get("meta") if isinstance(doc.get("meta"), dict) else {}
+    errs += validate_meta(meta)
+    audit_date = meta.get("audit_date") or (meta.get("date") if DATE.match(str(meta.get("date") or "")) else None)
+    for n, f in enumerate(doc["findings"]):
+        if isinstance(f, dict) and f.get("kind") == "legal":
+            errs += validate_effective(f, "findings[%d]" % n, audit_date)
     if any(isinstance(f, dict) and f.get("kind") == "legal" for f in doc["findings"]):
         jd = meta.get("jurisdiction")
         lists_ok = isinstance(jd, dict) and all(isinstance(jd.get(k, []), list) for k in ("markets", "applied", "not_covered", "platforms"))
@@ -1116,8 +1157,8 @@ def validate(doc):
         elif jd["decision"] != "undetermined" and not jd.get("markets"):
             errs.append("meta.jurisdiction.markets must list the published markets (else decision 'undetermined')")
         else:
-            scope = set(jd.get("platforms") or []) | (set() if jd["decision"] == "undetermined" else
-                                                      set(jd.get("markets") or []) | set(jd.get("applied") or []))
+            scope = set(jd.get("platforms") or []) | {"LICENSE"} | (set() if jd["decision"] == "undetermined" else
+                                                                     set(jd.get("markets") or []) | set(jd.get("applied") or []))
             for n, f in enumerate(doc["findings"]):
                 if not (isinstance(f, dict) and f.get("kind") == "legal"):
                     continue
@@ -1130,6 +1171,84 @@ def validate(doc):
                         errs.append("findings[%d].legal_basis[%d]: 'jurisdiction' %r is not a published market/store %s"
                                     % (n, k, b.get("jurisdiction"), sorted(scope)))
     return errs
+
+
+def validate_evidence_model(f, where):
+    errs = []
+    et, es, vm = f.get("evidence_type"), f.get("evidence_status"), f.get("verification_mode")
+    if et is not None and et not in EVIDENCE_TYPES:
+        errs.append("%s: evidence_type must be one of %s" % (where, sorted(EVIDENCE_TYPES)))
+    if es is not None and es not in EVIDENCE_STATUSES:
+        errs.append("%s: evidence_status must be one of %s (rejected leads belong in coverage.control_reviews)" % (where, sorted(EVIDENCE_STATUSES)))
+    if et == "contract" and es != "needs_runtime" and f.get("kind") != "legal":
+        errs.append("%s: a contract/spec shows what should happen, not what the code does: set evidence_status needs_runtime, "
+                    "or trace the code (source_trace)" % where)
+    if vm is not None and vm not in VERIFICATION_MODES:
+        errs.append("%s: verification_mode must be one of %s" % (where, sorted(VERIFICATION_MODES)))
+    checks = f.get("checks")
+    if checks is not None:
+        if not isinstance(checks, list):
+            errs.append("%s: checks must be a list of {control, verdict, evidence}" % where)
+        else:
+            for k, c in enumerate(checks):
+                if not isinstance(c, dict) or not isinstance(c.get("control"), str) or c.get("verdict") not in CHECK_VERDICTS:
+                    errs.append("%s.checks[%d]: needs control (string) and verdict %s" % (where, k, sorted(CHECK_VERDICTS)))
+                elif c.get("severity") is not None and c["severity"] not in SEV_ORDER:
+                    errs.append("%s.checks[%d]: severity must be one of %s" % (where, k, SEV_ORDER))
+    return errs
+
+
+def validate_meta(meta):
+    errs = []
+    if meta.get("audit_date") is not None and not DATE.match(str(meta["audit_date"])):
+        errs.append("meta.audit_date must be YYYY-MM-DD")
+    cov = meta.get("coverage") if isinstance(meta.get("coverage"), dict) else {}
+    sc = cov.get("scanner")
+    if sc is not None and (not isinstance(sc, dict) or sc.get("status") not in SCANNER_STATUSES):
+        errs.append("meta.coverage.scanner must be {status: %s, reason}" % "|".join(sorted(SCANNER_STATUSES)))
+    elif isinstance(sc, dict) and sc["status"] != "ran" and not sc.get("reason"):
+        errs.append("meta.coverage.scanner.reason is required when the scanner did not run")
+    rv = cov.get("control_reviews")
+    if rv is not None:
+        if not isinstance(rv, list):
+            errs.append("meta.coverage.control_reviews must be a list")
+        else:
+            for k, r in enumerate(rv):
+                if not isinstance(r, dict) or not isinstance(r.get("control"), str) or r.get("verdict") not in REVIEW_VERDICTS:
+                    errs.append("meta.coverage.control_reviews[%d]: needs control and verdict %s" % (k, sorted(REVIEW_VERDICTS)))
+    jd = meta.get("jurisdiction") if isinstance(meta.get("jurisdiction"), dict) else {}
+    pe = jd.get("platform_evidence")
+    if pe is not None and (not isinstance(pe, dict) or any(v not in ("code", "store-listing") for v in pe.values())):
+        errs.append("meta.jurisdiction.platform_evidence values must be 'code' or 'store-listing'")
+    return errs
+
+
+def validate_effective(f, where, audit_date):
+    """A provision verified for this report must be the version in force on the audit date."""
+    errs = []
+    for n, b in enumerate(f.get("legal_basis") or []):
+        if not isinstance(b, dict):
+            continue
+        w = "%s.legal_basis[%d]" % (where, n)
+        for k in ("effective_from", "effective_to", "retrieved_at"):
+            if b.get(k) is not None and not DATE.match(str(b[k])):
+                errs.append("%s: %s must be YYYY-MM-DD" % (w, k))
+        if b.get("source_type") is not None and b["source_type"] not in SOURCE_TYPES:
+            errs.append("%s: source_type must be one of %s" % (w, sorted(SOURCE_TYPES)))
+        if b.get("verified") and audit_date:
+            ef, et = str(b.get("effective_from") or ""), str(b.get("effective_to") or "")
+            if DATE.match(ef) and ef > audit_date:
+                errs.append("%s: version effective %s is not yet in force on the audit date %s: cite the version in force, or "
+                            "set verified=false" % (w, ef, audit_date))
+            if DATE.match(et) and et < audit_date:
+                errs.append("%s: version ended %s, before the audit date %s: cite the version in force" % (w, et, audit_date))
+    return errs
+
+
+def is_draft_finding(f):
+    """Critical/high findings whose refutation was not done by an independent agent keep the report a draft."""
+    return (f.get("severity") in ("critical", "high") and f.get("status", "open") in ("open", "needs-manual")
+            and f.get("evidence_status") != "needs_runtime" and f.get("verification_mode") in ("same_model_refutation", "unavailable"))
 
 
 def validate_legal(f, where):
@@ -1182,6 +1301,11 @@ def md_finding(f):
         meta.append("**Standards:** %s" % ", ".join(f["standards"]))
     meta.append("**Confidence:** %s" % f["confidence"])
     meta.append("**Status:** %s" % f.get("status", "open"))
+    if f.get("evidence_type") or f.get("evidence_status"):
+        meta.append("**Evidence basis:** %s" % " / ".join(x for x in (f.get("evidence_type"), f.get("evidence_status")) if x))
+    if f.get("verification_mode"):
+        meta.append("**Verified by:** %s" % {"independent_agent": "independent agent", "same_model_refutation":
+                                             "same model only (not independent)", "unavailable": "not verified"}[f["verification_mode"]])
     o.append(" · ".join(meta))
     o.append("")
     if f.get("jurisdictions"):
@@ -1189,8 +1313,10 @@ def md_finding(f):
     if f.get("legal_basis"):
         o.append("**Legal basis**")
         for b in f["legal_basis"]:
-            o.append("- %s %s%s%s" % (b.get("law", ""), b.get("provision", ""),
+            o.append("- %s %s%s%s%s" % (b.get("law", ""), b.get("provision", ""),
                                       " — " + b["note"] if b.get("note") else "",
+                                      " · in force %s–%s" % (b.get("effective_from", "?"), b.get("effective_to") or "")
+                                      if b.get("effective_from") else "",
                                       (" ([source](%s)%s)" % (b["source"], ", checked on the web %s" % b.get("checked", "")
                                                                if b.get("checked_via") == "web" else ""))
                                       if b.get("verified") and b.get("source")
@@ -1203,6 +1329,12 @@ def md_finding(f):
             if ev.get(k):
                 o.append("- %s: %s" % (k.capitalize(), ev[k]))
         o.append("")
+    if f.get("checks"):
+        o += ["**Controls**", "", "| Control | Verdict | Severity | Evidence |", "|---|---|---|---|"]
+        for c in f["checks"]:
+            o.append("| %s | %s | %s | %s |" % (c.get("control", ""), c.get("verdict", ""), c.get("severity", "—"),
+                                                str(c.get("evidence", "")).replace("|", "\\|")))
+        o.append("")
     for key, label in (("scenario", "Attack scenario"), ("impact", "Impact"), ("exposure", "Legal exposure"),
                        ("verification", "Independent verification"),
                        ("fix", "Fix"), ("verify", "Verify the fix"),
@@ -1212,14 +1344,29 @@ def md_finding(f):
     return "\n".join(o)
 
 
-def render(doc, out_dir):
-    meta = doc.get("meta", {})
-    fs = sorted(doc["findings"], key=lambda f: (KIND_ORDER[f["kind"]], SEV_ORDER.index(f["severity"]), f["id"]))
-    vulns = [f for f in fs if f["kind"] == "vulnerability"]
-    hard = [f for f in fs if f["kind"] == "hardening"]
+def render(doc, out_dir, invalid=None):
+    """Write REPORT.md + report.sarif. `invalid` (validation errors) writes REPORT.draft.md only, so the work is kept."""
+    meta = doc.get("meta", {}) if isinstance(doc.get("meta"), dict) else {}
+    usable = [f for f in doc["findings"] if isinstance(f, dict) and f.get("kind") in KINDS and f.get("severity") in SEV_ORDER
+              and isinstance(f.get("location"), dict) and f.get("id") and f.get("title")] if invalid else doc["findings"]
+    for f in usable:
+        f.setdefault("confidence", "low")
+    fs = sorted(usable, key=lambda f: (KIND_ORDER[f["kind"]], SEV_ORDER.index(f["severity"]), str(f["id"])))
+    pending = [f for f in fs if f.get("evidence_status") == "needs_runtime" and f["kind"] != "legal"]
+    vulns = [f for f in fs if f["kind"] == "vulnerability" and f not in pending]
+    hard = [f for f in fs if f["kind"] == "hardening" and f not in pending]
     legal = [f for f in fs if f["kind"] == "legal"]
     open_ = lambda f: f.get("status", "open") in ("open", "needs-manual")  # noqa: E731
-    o = ["# Security Audit Report: %s" % meta.get("target", os.path.basename(os.getcwd())), ""]
+    drafts = [f for f in fs if is_draft_finding(f)]
+    title = "# Security Audit Report: %s" % meta.get("target", os.path.basename(os.getcwd()))
+    if invalid:
+        title += " (DRAFT — findings.json did not validate)"
+    elif drafts:
+        title += " (DRAFT — independent verification pending)"
+    o = [title, ""]
+    if invalid:
+        o += ["> **Draft.** `render` refused the final report; the findings below are unvalidated. Fix findings.json and re-run "
+              "`bulwark.py render`.", ">"] + ["> - %s" % e for e in invalid] + [""]
     hdr = []
     for k, label in (("date", "Date"), ("mode", "Mode"), ("commit", "Commit"), ("auditor", "Auditor")):
         if meta.get(k):
@@ -1229,6 +1376,10 @@ def render(doc, out_dir):
     o += [" · ".join(hdr), ""]
     blockers = [f for f in vulns if f["severity"] in ("critical", "high") and open_(f)]
     o += ["## Verdict", ""]
+    if drafts:
+        o += ["**Draft:** %d open critical/high finding%s %s refuted by the same model only or not at all (verification_mode); "
+              "this is not a verified final report. Re-run the verification with an independent agent." % (
+                  len(drafts), "" if len(drafts) == 1 else "s", "was" if len(drafts) == 1 else "were"), ""]
     if blockers:
         o.append("**Not release-ready:** %d open critical/high vulnerabilit%s." % (len(blockers), "y" if len(blockers) == 1 else "ies"))
     elif any(open_(f) for f in vulns):
@@ -1261,6 +1412,15 @@ def render(doc, out_dir):
         o += ["## Threat model", "", tm if isinstance(tm, str) else json.dumps(tm, indent=2, ensure_ascii=False), ""]
     if vulns:
         o += ["## Vulnerabilities", ""] + [md_finding(f) for f in vulns]
+    if pending:
+        o += ["## Needs runtime confirmation", "",
+              "_Configuration or contract evidence shows the weakness may exist, but exploitation depends on code or runtime "
+              "behaviour not present in the snapshot. Not counted in the verdict._", "",
+              "| ID | Potential severity | Finding | Evidence | Location |", "|---|---|---|---|---|"]
+        for f in pending:
+            o.append("| %s | %s | %s | %s | %s |" % (f["id"], f["severity"], f["title"].replace("|", "\\|"), f.get("evidence_type", "—"),
+                                                    loc_str(f["location"])))
+        o += [""] + [md_finding(f) for f in pending]
     if hard:
         o += ["## Hardening gaps", "", "| ID | Severity | Gap | Location | Status |", "|---|---|---|---|---|"]
         for f in hard:
@@ -1274,7 +1434,10 @@ def render(doc, out_dir):
         if isinstance(jd, dict):
             o.append("**Published markets:** %s (%s)" % (", ".join(jd.get("markets") or []) or "undetermined", jd.get("decision", "?")))
             if jd.get("platforms"):
-                o.append("**Store policies applied:** %s" % ", ".join(jd["platforms"]))
+                pe = jd.get("platform_evidence") or {}
+                o.append("**Store policies applied:** %s" % ", ".join(
+                    p + (" (app code present; store distribution not confirmed — applies if distributed)" if pe.get(p) == "code" else "")
+                    for p in jd["platforms"]))
             o.append("Only the law of these markets and stores is applied; other countries' laws are not checked or reported."
                      if jd.get("decision") != "undetermined" else
                      "The published market could not be determined: no country's law was applied, only store policies. "
@@ -1307,15 +1470,26 @@ def render(doc, out_dir):
             for item in v if isinstance(v, list) else [v]:
                 o.append("- " + (item if isinstance(item, str) else ", ".join("%s: %s" % kv for kv in item.items())))
             o.append("")
+        sc = cov.get("scanner")
+        if isinstance(sc, dict):
+            o += ["**Scanner:** %s%s" % (sc.get("status"), " — " + sc["reason"] if sc.get("reason") else ""), ""]
+        rv = cov.get("control_reviews")
+        if rv:
+            o += ["**Controls reviewed (passed, rejected or conditional):**", "", "| Control | Verdict | Evidence |", "|---|---|---|"]
+            for r in rv:
+                o.append("| %s | %s | %s |" % (r.get("control", ""), r.get("verdict", ""), str(r.get("evidence", "")).replace("|", "\\|")))
+            o.append("")
         if "candidates_total" in cov:
             o.append("Scanner candidates: %s total, %s confirmed, %s rejected as false positives after tracing." % (
                 cov.get("candidates_total"), cov.get("candidates_confirmed", "?"), cov.get("candidates_rejected", "?")))
             o.append("")
     o += ["---", "_Generated by bulwark. Static review: it complements, and does not replace, dynamic testing and a human pentest._", ""]
     os.makedirs(out_dir, exist_ok=True)
-    md_path = os.path.join(out_dir, "REPORT.md")
+    md_path = os.path.join(out_dir, "REPORT.draft.md" if invalid else "REPORT.md")
     with open(md_path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(o))
+    if invalid:
+        return md_path, None
     sarif_path = os.path.join(out_dir, "report.sarif")
     with open(sarif_path, "w", encoding="utf-8") as fh:
         json.dump(sarif(fs), fh, indent=2, ensure_ascii=False)
@@ -1344,14 +1518,21 @@ def sarif_run(name, uri, findings):
         loc = f["location"]
         region = {"startLine": int(loc["line"])} if str(loc.get("line", "")).isdigit() else {}
         fp = hashlib.sha256(("%s|%s|%s|%s" % (loc.get("file"), rid, loc.get("symbol", ""), f["title"])).encode()).hexdigest()[:32]
+        level = {"critical": "error", "high": "error", "medium": "warning"}.get(f["severity"], "note")
+        prefix = ""
+        if f.get("evidence_status") == "needs_runtime":
+            level, prefix = "note", "[needs runtime confirmation] "
+        elif is_draft_finding(f):
+            level, prefix = "warning", "[draft: not independently verified] "
         results.append({
             "ruleId": rid,
-            "level": {"critical": "error", "high": "error", "medium": "warning"}.get(f["severity"], "note"),
-            "message": {"text": "[%s] %s: %s" % (f["id"], f["title"], (f.get("impact") or f.get("scenario") or "")[:500])},
+            "level": level,
+            "message": {"text": "%s[%s] %s: %s" % (prefix, f["id"], f["title"], (f.get("impact") or f.get("scenario") or "")[:500])},
             "locations": [{"physicalLocation": {"artifactLocation": {"uri": loc["file"]}, "region": region}}],
             "partialFingerprints": {"bulwarkFinding/v1": fp},
             "properties": {"severity": f["severity"], "confidence": f["confidence"], "kind": f["kind"],
                            "status": f.get("status", "open"), "standards": f.get("standards", []),
+                           **{k: f[k] for k in ("evidence_type", "evidence_status", "verification_mode") if f.get(k)},
                            **({"jurisdictions": f.get("jurisdictions", []),
                                "legal_basis": ["%s %s" % (b.get("law", ""), b.get("provision", "")) for b in f.get("legal_basis") or []
                                                if isinstance(b, dict)]} if f["kind"] == "legal" else {})},
@@ -1359,6 +1540,41 @@ def sarif_run(name, uri, findings):
                if f.get("status") in ("accepted-risk", "false-positive") else {}),
         })
     return {"tool": {"driver": {"name": name, "informationUri": uri, "rules": list(rules.values())}}, "results": results}
+
+
+# ----------------------------------------------------------------- Codex custom agents
+CODEX_PREAMBLE = ("You are running as a Codex custom agent generated from bulwark's agents/{src}. Read files with shell "
+                  "commands (rg, sed -n, cat) and never modify, build, install or contact the network. The plugin root is "
+                  "{root}. Where these instructions mention Read/Grep/Glob, use the shell equivalents.\n\n")
+
+
+def toml_str(text):
+    """TOML multi-line literal string when safe, else a basic string with escapes."""
+    if "'''" not in text:
+        return "'''\n" + text + "'''"
+    return json.dumps(text, ensure_ascii=False)  # JSON string escapes are valid TOML basic-string escapes
+
+
+def codex_agents(plugin_root):
+    """agents/*.md (Claude format) -> {filename: TOML} for Codex custom agents, keeping one source of instructions."""
+    out = {}
+    adir = os.path.join(plugin_root, "agents")
+    for name in sorted(os.listdir(adir)):
+        if not name.endswith(".md"):
+            continue
+        text = open(os.path.join(adir, name), encoding="utf-8").read()
+        m = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S)
+        if not m:
+            continue
+        front, body = m.group(1), m.group(2).strip() + "\n"
+        fm = dict(re.findall(r"^(\w[\w-]*):\s*(.*)$", front, re.M))
+        agent = "bulwark-" + fm.get("name", name[:-3])
+        instructions = CODEX_PREAMBLE.format(src=name, root=plugin_root) + body
+        out[agent + ".toml"] = ("# Generated by `bulwark.py codex-agents` from agents/%s - regenerate after updating bulwark.\n"
+                                "name = %s\ndescription = %s\nsandbox_mode = \"read-only\"\ndeveloper_instructions = %s\n"
+                                % (name, json.dumps(agent), json.dumps(fm.get("description", ""), ensure_ascii=False),
+                                   toml_str(instructions)))
+    return out
 
 
 # ----------------------------------------------------------------- run dirs
@@ -1400,6 +1616,11 @@ def main(argv=None):
     p.add_argument("--max-per-rule", type=int, default=40)
     p.add_argument("--market", help="published markets, e.g. KR or KR,EU (overrides the signals)")
     p.add_argument("--out")
+    p = sub.add_parser("codex-agents", help="generate Codex custom-agent TOML files from agents/*.md")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--out", help="write the TOML files into this directory")
+    g.add_argument("--install", action="store_true", help="write them to $CODEX_HOME/agents (default ~/.codex/agents)")
+    g.add_argument("--project", action="store_true", help="write them to ./.codex/agents (project scope)")
     p = sub.add_parser("render")
     p.add_argument("findings")
     p.add_argument("--out-dir")
@@ -1415,6 +1636,21 @@ def main(argv=None):
             return 1
         print(found)
         return 0
+    if a.cmd == "codex-agents":
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        files = codex_agents(root)
+        dest = a.out or (os.path.join(os.environ.get("CODEX_HOME") or os.path.expanduser("~/.codex"), "agents") if a.install else
+                         os.path.join(os.getcwd(), ".codex", "agents") if a.project else None)
+        if not dest:
+            for n, t in files.items():
+                print("# ---- %s\n%s" % (n, t))
+            return 0
+        os.makedirs(dest, exist_ok=True)
+        for n, t in files.items():
+            with open(os.path.join(dest, n), "w", encoding="utf-8") as fh:
+                fh.write(t)
+            print(os.path.join(dest, n))
+        return 0
     if a.cmd == "render":
         with open(a.findings, encoding="utf-8") as fh:
             doc = json.load(fh)
@@ -1424,6 +1660,11 @@ def main(argv=None):
             errs = ["unexpected structure (%s: %s); compare with references/report-schema.md" % (type(e).__name__, e)]
         if errs:
             print("findings.json is invalid:\n  " + "\n  ".join(errs), file=sys.stderr)
+            try:
+                draft, _ = render(doc, a.out_dir or os.path.dirname(os.path.abspath(a.findings)), invalid=errs)
+                print("draft kept: %s (not a final report)" % draft, file=sys.stderr)
+            except Exception as e:  # the draft is best effort; the validation errors above are what matters
+                print("no draft written (%s: %s)" % (type(e).__name__, e), file=sys.stderr)
             return 1
         try:
             md, sf = render(doc, a.out_dir or os.path.dirname(os.path.abspath(a.findings)))

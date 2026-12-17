@@ -45,6 +45,10 @@ allowed-tools:
 Turn verified findings into correct, minimal, tested code changes — without breaking the app and without hiding
 problems. Arguments: `$ARGUMENTS`.
 
+**Host.** Runs in Claude Code and Codex. `${CLAUDE_PLUGIN_ROOT}` is the plugin root (in Codex: the folder that
+contains this plugin's `skills/`, resolved to an absolute path). Tool names are Claude Code's; Codex equivalents and
+fallbacks are in [hosts](${CLAUDE_PLUGIN_ROOT}/references/hosts.md).
+
 References: [severity-and-verification](${CLAUDE_PLUGIN_ROOT}/references/severity-and-verification.md) ·
 [web](${CLAUDE_PLUGIN_ROOT}/references/web.md) · [api-backend](${CLAUDE_PLUGIN_ROOT}/references/api-backend.md) ·
 [mobile](${CLAUDE_PLUGIN_ROOT}/references/mobile.md) · [infra-supply-chain](${CLAUDE_PLUGIN_ROOT}/references/infra-supply-chain.md) ·
@@ -125,12 +129,13 @@ permissions to make something pass, or "fix" by removing a feature unless the us
 
 ## Step 3 — Independent patch verification (critical and high, including legal)
 
-Dispatch `bulwark:finding-verifier` agents in parallel (foreground, one message) in **patch-review** mode: give each the absolute repo path,
+Dispatch `bulwark:finding-verifier` agents in parallel (foreground, one message; Codex: hosts.md) in **patch-review** mode: give each the absolute repo path,
 the original finding(s) with evidence, the list of changed files, and the output of `git diff -- <those files>`
 pasted into the prompt (verifiers have no shell; untracked new files: give their paths so they Read them). Ask: does the
 original exploit still work by any route (other callers, other HTTP methods, encodings)? Did the change introduce a
 new weakness or break legitimate behaviour? Apply their feedback; repeat until they confirm or you can cite why
-their concern doesn't hold.
+their concern doesn't hold. Without a subagent, review the patch yourself and say in `fix_note` that the patch
+review was not independent.
 
 ## Step 4 — Close out
 

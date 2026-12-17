@@ -1,24 +1,25 @@
 {
   "name": "bulwark",
-  "version": "1.3.0",
-  "description": "Security audit and hardening for web services and mobile apps, plus a legal-compliance review limited to the countries the service is published in: deterministic scanner + evidence-traced review, refutation-verified findings, root-cause fixes with regression tests, baseline hardening (OWASP Top 10:2025, API Top 10, ASVS 5.0, MASVS v2), and privacy/consumer-law checks (KR, EU, US/California, App Store, Google Play) with cited provisions. Provided as is; legal results are not legal advice.",
+  "version": "1.4.0",
+  "description": "Security audit, fixes and hardening for web services and mobile apps, plus a legal-compliance review limited to the countries the service is published in. Deterministic scanner (code, configuration values, notices vs collected data), evidence-traced review with an explicit evidence and verification record, root-cause fixes with regression tests, baseline hardening (OWASP Top 10:2025, API Top 10, ASVS 5.0, MASVS v2), and privacy/consumer-law checks (KR, EU, US/California, App Store, Google Play) with provisions in force on the audit date. Works in Claude Code and Codex. Provided as is; legal results are not legal advice.",
   "author": {
     "name": "bulwark contributors"
   },
   "license": "MIT",
   "keywords": [
-    "security",
-    "audit",
-    "owasp",
-    "masvs",
     "appsec",
-    "mobile-security",
+    "audit",
+    "codex",
+    "compliance",
+    "consent",
+    "gdpr",
     "hardening",
+    "masvs",
+    "mobile-security",
+    "owasp",
+    "privacy",
     "remediation",
     "sarif",
-    "privacy",
-    "gdpr",
-    "compliance",
-    "consent"
+    "security"
   ]
 }

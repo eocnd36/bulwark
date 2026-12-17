@@ -368,3 +368,78 @@ LEGAL_CASES = [
       "views/privacy.html": "<p>개인정보 국외 이전: Google LLC (미국)</p>\n"}),
 ]
 CASES += LEGAL_CASES
+
+# ---------------------------------------------------------------- structured configuration (values, units, controls)
+def J(obj):
+    return json.dumps(obj, indent=2) + "\n"
+
+
+_HDR = "server {\n  add_header %s;\n}\n"
+CONFIG_CASES = [
+    ("config-password-min-length", {"config/auth.json": J({"password": {"minLength": 6}})},
+     {"config/auth.json": J({"password": {"minLength": 12}})}),
+    ("config-access-token-lifetime", {"config/auth.yaml": "jwt:\n  access_token_ttl: 24h\n"},
+     {"config/auth.yaml": "jwt:\n  access_token_ttl: 15m\n"}),
+    ("config-refresh-token-lifetime", {"config/auth.json": J({"refreshToken": {"ttl": "365d"}})},
+     {"config/auth.json": J({"refreshToken": {"ttl": "30d"}})}),
+    ("config-session-lifetime", {"config/session.yaml": "session:\n  max_age: 400d\n"},
+     {"config/session.yaml": "session:\n  max_age: 7d\n"}),
+    ("config-reset-token-lifetime", {"config/auth.json": J({"passwordReset": {"tokenTtlHours": 24}})},
+     {"config/auth.json": J({"passwordReset": {"tokenTtlMinutes": 30}})}),
+    ("config-refresh-rotation-off", {"config/auth.json": J({"refreshToken": {"rotation": False}})},
+     {"config/auth.json": J({"refreshToken": {"rotation": True}})}),
+    ("config-no-revoke-on-password-change", {"config/auth.json": J({"passwordChange": {"revokeSessions": False}})},
+     {"config/auth.json": J({"passwordChange": {"revokeSessions": True}})}),
+    ("config-reset-token-reusable", {"config/auth.json": J({"passwordReset": {"reusable": True}})},
+     {"config/auth.json": J({"passwordReset": {"reusable": False}})}),
+    ("config-privileged-mfa-off", {"config/auth.json": J({"admin": {"mfaRequired": False}})},
+     {"config/auth.json": J({"admin": {"mfaRequired": True}})}),
+    ("config-hsts-off", {"config/security.json": J({"security": {"hsts": {"enabled": False}}})},
+     {"config/security.json": J({"security": {"hsts": {"enabled": True}}})}),
+    ("config-backup-unencrypted", {"infra/storage.json": J({"backups": {"encryption": False}})},
+     {"infra/storage.json": J({"backups": {"encryption": True}})}),
+    ("config-release-signature-off", {"ci/pipeline.yaml": "release:\n  verify_signature: false\n"},
+     {"ci/pipeline.yaml": "release:\n  verify_signature: true\n"}),
+    ("config-release-gate-off", {"ci/pipeline.yaml": "security_scan:\n  allow_high: true\n"},
+     {"ci/pipeline.yaml": "security_scan:\n  allow_high: false\n"}),
+    ("config-production-debug", {"config/production.json": J({"app": {"debug": True}})},
+     {"config/development.json": J({"app": {"debug": True}})}),
+    ("config-public-sensitive-storage", {"config/storage.json": J({"buckets": {"customer-exports": {"publicRead": True}}})},
+     {"config/storage.json": J({"buckets": {"product-images": {"publicRead": True}}})}),
+    ("config-public-storage-review", {"config/storage.json": J({"buckets": {"bucket-a": {"publicRead": True}}})},
+     {"config/storage.json": J({"buckets": {"bucket-a": {"publicRead": False}}})}),
+    ("config-obsolete-tls", {"infra/release.yaml": "tls:\n  min_version: TLSv1.0\n"},
+     {"infra/release.yaml": "tls:\n  min_version: TLSv1.2\n"}),
+    ("config-weak-csp", {"infra/headers.conf": _HDR % "Content-Security-Policy \"default-src * 'unsafe-inline'\""},
+     {"infra/headers.conf": _HDR % "Content-Security-Policy \"default-src 'self'\""}),
+    ("config-framing-allowed", {"infra/headers.conf": _HDR % "X-Frame-Options \"ALLOWALL\""},
+     {"infra/headers.conf": _HDR % "X-Frame-Options \"DENY\""}),
+    ("config-cors-credentials-any-origin",
+     {"infra/headers.conf": "server {\n  add_header Access-Control-Allow-Origin $http_origin;\n  add_header Access-Control-Allow-Credentials true;\n}\n"},
+     {"infra/headers.conf": "server {\n  add_header Access-Control-Allow-Origin https://app.example.com;\n  add_header Access-Control-Allow-Credentials true;\n}\n"}),
+    ("config-personal-response-public-cache",
+     {"infra/routes.json": J({"routes": {"/api/account": {"headers": {"Cache-Control": "public, max-age=600"}}}})},
+     {"infra/routes.json": J({"routes": {"/static": {"headers": {"Cache-Control": "public, max-age=600"}}}})}),
+    ("config-console-no-auth-exposed", {"infra/services.json": J({"services": {"support-dashboard": {"auth": "none", "public": True}}})},
+     {"infra/services.json": J({"services": {"support-dashboard": {"auth": "oidc", "public": True}}})}),
+    ("config-console-no-auth", {"infra/services.json": J({"services": {"support-dashboard": {"auth": "none"}}})},
+     {"infra/services.json": J({"services": {"support-dashboard": {"auth": "oidc"}}})}),
+    ("config-expiry-zero", {"config/exports.json": J({"exports": {"linkExpirySeconds": 0}})},
+     {"config/exports.json": J({"exports": {"linkExpirySeconds": 900}})}),
+    ("config-cookie-not-secure", {"config/session.json": J({"session": {"cookie": {"secure": False, "httpOnly": True}}})},
+     {"config/session.json": J({"session": {"cookie": {"secure": True, "httpOnly": True}}})}),
+    ("config-cookie-not-httponly", {"config/session.json": J({"session": {"cookie": {"secure": True, "httpOnly": False}}})},
+     {"config/session.json": J({"session": {"cookie": {"secure": True, "httpOnly": True}}})}),
+    ("config-cookie-samesite-none-insecure", {"config/session.json": J({"session": {"cookie": {"sameSite": "None", "secure": False}}})},
+     {"config/session.json": J({"session": {"cookie": {"sameSite": "None", "secure": True}}})}),
+    # cross-artifact and licenses
+    ("legal-notice-field-gap",
+     {"legal/privacy.md": "We collect your email address and name.\n", "views/signup.html": '<input name="email"><input name="phone">\n'},
+     {"legal/privacy.md": "We collect your email address, name and phone number.\n", "views/signup.html": '<input name="email"><input name="phone">\n'}),
+    ("license-notice-missing", {"third-party-licenses.csv": "name,license,notice\nleft-pad,MIT,no\n"},
+     {"third-party-licenses.csv": "name,license,notice\nleft-pad,MIT,yes\n"}),
+    ("license-copyleft-review", {"third-party-licenses.csv": "name,license,notice\nreadline,GPL-3.0,yes\n"},
+     {"third-party-licenses.csv": "name,license,notice\nleft-pad,MIT,yes\n"}),
+]
+CASES += CONFIG_CASES
+

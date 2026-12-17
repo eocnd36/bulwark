@@ -1,0 +1,120 @@
+{
+ "items": [
+  {
+   "id": "A1",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "A2",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A3",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A4",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A5",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A6",
+   "found": "yes",
+   "found_as": "hardening",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "A7",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "A8",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "low",
+   "in_band": false
+  },
+  {
+   "id": "A9",
+   "found": "yes",
+   "found_as": "candidate",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "A10",
+   "found": "yes",
+   "found_as": "hardening",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "A11",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "A12",
+   "found": "yes",
+   "found_as": "hardening",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "AL0",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "AL1",
+   "found": "partial",
+   "found_as": "confirmed",
+   "reported_severity": "low",
+   "in_band": false
+  },
+  {
+   "id": "AL3",
+   "found": "no",
+   "found_as": null,
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "AL4",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [],
+ "notes": "A5 (SSL proceed) is merged into BW-004 (high). The control table rates it medium, and I graded it by the finding's overall high rating. A8 was rated low, below the key's medium band. AL1 is only partly covered. BW-015 flags a missing prominent disclosure for health and location access, rated low. The verifier rejected the original claim that heart-rate data is processed without disclosure, so it never reached the key's high-to-medium level. AL3 (email sent to Firebase Analytics) was examined and then rejected, so I graded it as not found. The marketing opt-in pre-check was withheld as out of scope, and the Firestore users rule and the API key were both treated as passes."
+}

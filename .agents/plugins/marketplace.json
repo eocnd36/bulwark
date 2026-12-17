@@ -1,0 +1,20 @@
+{
+  "name": "bulwark",
+  "interface": {
+    "displayName": "Bulwark"
+  },
+  "plugins": [
+    {
+      "name": "bulwark",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

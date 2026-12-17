@@ -43,6 +43,10 @@ Close defense-in-depth gaps so that the next bug is less exploitable. This is no
 `/bulwark:audit`) — but if you notice a real vulnerability while hardening, stop and report it with evidence rather
 than burying it in a hardening change. Arguments: `$ARGUMENTS`.
 
+**Host.** Runs in Claude Code and Codex. `${CLAUDE_PLUGIN_ROOT}` is the plugin root (in Codex: the folder that
+contains this plugin's `skills/`, resolved to an absolute path). Tool names are Claude Code's; Codex equivalents and
+fallbacks are in [hosts](${CLAUDE_PLUGIN_ROOT}/references/hosts.md).
+
 Baselines: [hardening-baselines](${CLAUDE_PLUGIN_ROOT}/references/hardening-baselines.md) (primary) ·
 [principles](${CLAUDE_PLUGIN_ROOT}/references/principles.md) · [mobile](${CLAUDE_PLUGIN_ROOT}/references/mobile.md) ·
 [api-backend](${CLAUDE_PLUGIN_ROOT}/references/api-backend.md) · [infra-supply-chain](${CLAUDE_PLUGIN_ROOT}/references/infra-supply-chain.md) ·

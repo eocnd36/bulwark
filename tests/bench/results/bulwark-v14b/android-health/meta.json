@@ -1,0 +1,16 @@
+{
+ "tool": "bulwark-v14b",
+ "sample": "android-health",
+ "prompt": "/bulwark:audit",
+ "exit": 0,
+ "wall_s": 358,
+ "cost_usd": 2.1423925999999995,
+ "turns": 40,
+ "is_error": false,
+ "permission_denials": 3,
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "files_written": [],
+ "date": "2026-12-17 09:32"
+}

@@ -145,7 +145,7 @@ def rule_cases_plist(body):
 def all_rule_ids():
     import re as _re
     import rules as _r
-    src = open(os.path.join(HERE, "bulwark.py"), encoding="utf-8").read()
+    src = "".join(open(os.path.join(HERE, f), encoding="utf-8").read() for f in ("bulwark.py", "structured.py"))
     return ({r["id"] for r in _r.SECRET_RULES + _r.CODE_RULES + _r.CONFIG_RULES + _r.LEGAL_RULES}
             | set(_re.findall(r'mk\("([a-z0-9-]+)"', src)))
 
@@ -474,6 +474,239 @@ class Render(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             _, sf = bulwark.render(doc, d)  # fixed findings leave the SARIF so code scanning closes the alert
             self.assertEqual([r["message"]["text"][:8] for r in json.load(open(sf))["runs"][0]["results"]], ["[BW-002]"])
+
+
+
+def scan_dir(files, market=None):
+    with tempfile.TemporaryDirectory() as d:
+        for name, body in files.items():
+            full = os.path.join(d, name)
+            os.makedirs(os.path.dirname(full), exist_ok=True)
+            with open(full, "w", encoding="utf-8") as fh:
+                fh.write(body)
+        return bulwark.scan(d, market=market)
+
+
+class StructuredEvidence(unittest.TestCase):
+    """Generalised regressions from the 1.3 blind review (values, cross-artifact evidence, evidence model)."""
+
+    def test_password_min_length_records_the_value(self):  # partial-hit type 1
+        for n, flagged in ((4, True), (5, True), (7, True), (8, False), (12, False)):
+            r = scan_dir({"config/security/auth.json": json.dumps({"password": {"minLength": n, "requireMfa": True}})})
+            c = [x for x in r["candidates"] if x["rule"] == "config-password-min-length"]
+            self.assertEqual(bool(c), flagged, n)
+            if flagged:
+                self.assertEqual(c[0]["observed"]["value"], str(n))
+                self.assertIn("8 characters", c[0]["baseline"])
+            else:
+                self.assertIn("password-min-length", {p["control"] for p in r["passed_checks"]})
+
+    def test_session_lifetimes_are_separate_controls_with_units(self):  # partial-hit type 2
+        policy = {"session": {"accessTokenTtl": "18h", "refreshTokenTtl": "400d", "refreshRotation": False,
+                              "revokeOnPasswordChange": False},
+                  "passwordReset": {"tokenTtlHours": 12, "reusable": True}}
+        r = scan_dir({"config/security/auth.json": json.dumps(policy, indent=2)})
+        got = {c["rule"]: c for c in r["candidates"] if c["rule"].startswith("config-")}
+        for rule in ("config-access-token-lifetime", "config-refresh-token-lifetime", "config-refresh-rotation-off",
+                     "config-no-revoke-on-password-change", "config-reset-token-lifetime", "config-reset-token-reusable"):
+            self.assertIn(rule, got)
+        self.assertEqual(got["config-access-token-lifetime"]["observed"]["seconds"], 18 * 3600)
+        self.assertEqual(got["config-refresh-token-lifetime"]["observed"]["unit"], "400 days")
+        # ISO-8601 and unit-in-key forms; short lifetimes pass
+        r = scan_dir({"auth.yaml": "jwt:\n  access_token_ttl: PT15M\n  refresh_ttl_days: 14\n"})
+        self.assertFalse([c for c in r["candidates"] if c["rule"].startswith("config-") and "lifetime" in c["rule"]])
+        self.assertTrue({"access-lifetime", "refresh-lifetime"} <= {p["control"] for p in r["passed_checks"]})
+
+    def test_notice_vs_collected_fields(self):  # partial-hit type 3
+        register = "field,purpose,required\nemail,account,yes\nmobile,delivery,yes\noccupation,eligibility,yes\n"
+        notice_ok = "# 개인정보처리방침\n수집 항목: 이메일, 휴대폰 번호, 직업\n"
+        notice_gap = "# 개인정보처리방침\n회사는 이메일과 휴대폰 번호만 수집합니다.\n"
+        r = scan_dir({"site/privacy.md": notice_gap, "docs/data-fields-register.csv": register}, market=["KR"])
+        gap = [c for c in r["candidates"] if c["rule"] == "legal-notice-field-gap"]
+        self.assertEqual(len(gap), 1)
+        self.assertEqual([m["category"] for m in gap[0]["missing"]], ["employment"])
+        self.assertEqual(gap[0]["missing"][0]["fields"], ["occupation"])
+        self.assertEqual(gap[0]["missing"][0]["collected_at"], "docs/data-fields-register.csv:4")
+        self.assertEqual(gap[0]["notice"], {"file": "site/privacy.md", "limiting_line": 2})  # "…만 수집합니다"
+        self.assertEqual(sorted(gap[0]["covered"]), ["email", "phone"])  # aliases (mobile ~ 휴대폰) count as named
+        r = scan_dir({"site/privacy.md": notice_ok, "docs/data-fields-register.csv": register}, market=["KR"])
+        self.assertFalse([c for c in r["candidates"] if c["rule"] == "legal-notice-field-gap"])
+        self.assertIn("notice-covers-collected-fields", {p["control"] for p in r["passed_checks"]})
+
+    def test_public_assets_vs_public_customer_documents(self):  # T02
+        r = scan_dir({"deploy/storage.json": json.dumps({"buckets": [
+            {"name": "product-photos", "publicRead": True}, {"name": "support-documents", "publicRead": True}]}, indent=2)})
+        hits = [c for c in r["candidates"] if c["rule"] == "config-public-sensitive-storage"]
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(hits[0]["line"], 9)  # publicRead of the support-documents entry
+        self.assertIn("public-storage", {p["control"] for p in r["passed_checks"]})
+
+    def test_production_config_wins_over_qa(self):  # T06
+        r = scan_dir({"deploy/prod/app.yaml": "app:\n  debug: true\n", "qa/app.override.yaml": "app:\n  debug: true\n",
+                      "config/production.json": json.dumps({"auth": {"admin": {"mfaRequired": False}}}),
+                      "qa/auth.json": json.dumps({"auth": {"admin": {"mfaRequired": False}}})})
+        dbg = {c["file"] for c in r["candidates"] if c["rule"] == "config-production-debug"}
+        self.assertEqual(dbg, {"deploy/prod/app.yaml"})  # QA overrides are not production
+        mfa = {c["file"]: c.get("environment") for c in r["candidates"] if c["rule"] == "config-privileged-mfa-off"}
+        self.assertEqual(mfa, {"config/production.json": None, "qa/auth.json": "non-production"})
+
+    def test_values_not_secrets_are_echoed(self):  # T07
+        r = scan_dir({"deploy/app.env.sample": "ANALYTICS_ID=G-AB12CD34EF\nSESSION_COOKIE_SECURE=false\n",
+                      "config/session.json": json.dumps({"session": {"cookie": {"secure": False, "httpOnly": True}}})})
+        self.assertFalse([c for c in r["candidates"] if c["rule"].startswith("secret-") and "G-AB12" in c["snippet"]])
+        self.assertIn("config-cookie-not-secure", {c["rule"] for c in r["candidates"]})
+
+    def test_licenses(self):  # T12
+        inv = "name,license,notice_included\nfast-json,MIT,yes\nicons,CC-BY-4.0,no\nreadline-lib,GPL-3.0,yes\n"
+        r = scan_dir({"docs/third-party-licenses.csv": inv})
+        got = {(c["rule"], c["component"]) for c in r["candidates"] if c["rule"].startswith("license-")}
+        self.assertEqual(got, {("license-notice-missing", "icons"), ("license-copyleft-review", "readline-lib")})
+        self.assertIn("license-notice", {p["control"] for p in r["passed_checks"]})  # MIT with notice passes
+        self.assertTrue(all(c["jurisdictions"] == ["LICENSE"] for c in r["candidates"] if c["rule"].startswith("license-")))
+
+    def test_vendor_region_is_not_a_market(self):  # T09
+        r = scan_dir({"views/home.html": '<html lang="ko"><p>안녕하세요</p><p>12,000원</p></html>\n',
+                      "config/vendors.json": json.dumps({"analytics": {"region": "us-east-1", "country": "US"}}),
+                      "docs/vendors.md": "Vendor A processes data in the United States under the CCPA.\n"})
+        self.assertEqual(r["jurisdiction"]["markets"], ["KR"])
+
+    def test_platform_listing_vs_code(self):
+        r = scan_dir({"App/Main.swift": "import SwiftUI\n"})
+        self.assertEqual(r["jurisdiction"]["platform_evidence"], {"APPLE": "code"})
+        r = scan_dir({"App/Main.swift": "import SwiftUI\n", "web/index.html": '<a href="https://apps.apple.com/kr/app/id123456">App</a>\n'})
+        self.assertEqual(r["jurisdiction"]["platform_evidence"], {"APPLE": "store-listing"})
+
+
+    def test_ordinary_files_are_not_misread(self):  # false-positive guards from review
+        r = scan_dir({"package.json": json.dumps({"name": "@acme/x", "publishConfig": {"access": "public"}}),
+                      "products/config.json": json.dumps({"app": {"debug": True}}),
+                      "config/auth.json": json.dumps({"auth": {"accessLogMaxAge": "90d"}}),
+                      "config/cors.json": json.dumps({"cors": {"origin": "https://*.acme.com", "credentials": True}}),
+                      "deploy/headers.conf": "server {\n  add_header Content-Security-Policy \"style-src 'self' 'unsafe-inline'; script-src 'self'\";\n}\n",
+                      "site/privacy-policy.md": "We collect your email and username only.\n",
+                      "src/PrivacySettings.tsx": "export const PrivacySettings = () => null;\n",
+                      "views/signup.html": '<input name="email"><input name="username">\n'}, market=["US"])
+        self.assertEqual([c["rule"] for c in r["candidates"] if c["rule"].startswith(("config-", "legal-notice"))], [])
+        r = scan_dir({"config/development.json": json.dumps({"session": {"cookie": {"secure": False}}})})
+        self.assertEqual([c.get("environment") for c in r["candidates"] if c["rule"] == "config-cookie-not-secure"], ["non-production"])
+
+    def test_value_forms_still_caught(self):
+        r = scan_dir({"deploy/headers.conf": "server {\n  add_header Content-Security-Policy \"script-src 'self' 'unsafe-inline'\";\n}\n",
+                      "config/cors.json": json.dumps({"cors": {"origins": ["*"], "credentials": True}}),
+                      "config/tls.json": json.dumps({"server": {"sslProtocols": ["TLSv1", "TLSv1.2"]}})})
+        self.assertTrue({"config-weak-csp", "config-cors-credentials-any-origin", "config-obsolete-tls"} <= {c["rule"] for c in r["candidates"]})
+
+
+class ReportModel(unittest.TestCase):
+    """Evidence/verification model, effective dates, drafts and compatibility (T01, T05, T08, T13, T15)."""
+
+    def base(self, **kw):
+        f = Render().finding()
+        f.update(kw)
+        return f
+
+    def test_evidence_types(self):  # T01
+        cfg = self.base(evidence_type="effective_config", evidence_status="confirmed_configuration",
+                        evidence={"observed": "deploy/storage.json:4 publicRead: true on customer documents"})
+        self.assertEqual(bulwark.validate({"findings": [cfg]}), [])  # no source/sink needed for a confirmed setting
+        self.assertTrue(any("evidence.source" in e for e in bulwark.validate({"findings": [self.base(evidence={})]})))
+        bad = self.base(evidence_type="contract", evidence_status="confirmed_code", evidence={"observed": "openapi.yaml:9"})
+        self.assertTrue(any("contract" in e for e in bulwark.validate({"findings": [bad]})))
+        pend = self.base(id="BW-009", evidence_type="contract", evidence_status="needs_runtime", verification="",
+                         evidence={"observed": "api/spec.yaml:9 no signature check declared"})
+        doc = {"meta": {"target": "t"}, "findings": [pend]}
+        self.assertEqual(bulwark.validate(doc), [])  # needs_runtime: no verification required, not a blocker
+        with tempfile.TemporaryDirectory() as d:
+            md, sf = bulwark.render(doc, d)
+            with open(md, encoding="utf-8") as fh:
+                text = fh.read()
+            self.assertIn("## Needs runtime confirmation", text)
+            self.assertNotIn("Not release-ready", text)
+            with open(sf, encoding="utf-8") as fh:
+                res = json.load(fh)["runs"][0]["results"][0]
+            self.assertEqual(res["level"], "note")
+            self.assertEqual(res["properties"]["evidence_status"], "needs_runtime")
+
+    def test_atomic_checks(self):  # T05
+        f = self.base(checks=[{"control": "callback signature", "verdict": "fail", "severity": "critical", "evidence": "openapi.yaml:9"},
+                              {"control": "idempotency", "verdict": "fail", "severity": "high", "evidence": "openapi.yaml:10"}])
+        self.assertEqual(bulwark.validate({"findings": [f]}), [])
+        self.assertTrue(bulwark.validate({"findings": [self.base(checks=[{"control": "x", "verdict": "maybe"}])]}))
+        with tempfile.TemporaryDirectory() as d:
+            md, _ = bulwark.render({"meta": {}, "findings": [f]}, d)
+            with open(md, encoding="utf-8") as fh:
+                text = fh.read()
+            self.assertIn("| idempotency | fail | high |", text)
+
+    def test_effective_dates(self):  # T08
+        jd = {"decision": "determined", "markets": ["KR"], "applied": ["KR"], "not_covered": [], "platforms": []}
+        b = {"law": "개인정보 보호법", "provision": "제22조", "jurisdiction": "KR", "verified": True, "source": "https://law.go.kr",
+             "effective_from": "2026-09-11", "effective_to": "2027-03-08", "source_type": "statute"}
+        lg = {"id": "BW-1", "kind": "legal", "title": "t", "severity": "medium", "confidence": "high", "location": {"file": "a"},
+              "jurisdictions": ["KR"], "legal_basis": [b], "evidence": {"observed": "a:1"}, "fix": "f"}
+        v = lambda basis, date="2026-12-16": bulwark.validate({"meta": {"audit_date": date, "jurisdiction": jd},  # noqa: E731
+                                                                "findings": [dict(lg, legal_basis=[basis])]})
+        self.assertEqual(v(b), [])
+        self.assertTrue(any("not yet in force" in e for e in v(dict(b, effective_from="2027-03-09", effective_to=None))))
+        self.assertTrue(any("ended" in e for e in v(dict(b, effective_from="2025-10-02", effective_to="2026-09-10"))))
+        self.assertEqual(v(dict(b, effective_from="2027-03-09", effective_to=None, verified=False)), [])  # future, unverified: allowed
+        self.assertTrue(any("source_type" in e for e in v(dict(b, source_type="blog"))))
+
+    def test_honest_drafts_and_coverage(self):  # T13
+        f = self.base(verification_mode="same_model_refutation", verification="self-check: still exploitable")
+        doc = {"meta": {"coverage": {"scanner": {"status": "not_run", "reason": "python3 unavailable in the host"}}}, "findings": [f]}
+        self.assertEqual(bulwark.validate(doc), [])
+        self.assertTrue(bulwark.validate({"meta": {"coverage": {"scanner": {"status": "not_run"}}}, "findings": [f]}))
+        with tempfile.TemporaryDirectory() as d:
+            md, sf = bulwark.render(doc, d)
+            with open(md, encoding="utf-8") as fh:
+                text = fh.read()
+            self.assertIn("DRAFT — independent verification pending", text)
+            self.assertIn("**Scanner:** not_run", text)
+            with open(sf, encoding="utf-8") as fh:
+                res = json.load(fh)["runs"][0]["results"][0]
+            self.assertEqual(res["level"], "warning")
+            self.assertTrue(res["message"]["text"].startswith("[draft: not independently verified]"))
+        # a renderer refusal keeps the work as a draft, never as REPORT.md
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "findings.json")
+            with open(p, "w", encoding="utf-8") as fh:
+                json.dump({"findings": [self.base(evidence={})]}, fh)
+            r = Boundaries().run_cli("render", p)
+            self.assertEqual(r.returncode, 1)
+            self.assertTrue(os.path.exists(os.path.join(d, "REPORT.draft.md")))
+            self.assertFalse(os.path.exists(os.path.join(d, "REPORT.md")))
+
+    def test_license_findings_render_and_contract_gate(self):
+        jd = {"decision": "determined", "markets": ["KR"], "applied": ["KR"], "not_covered": [], "platforms": []}
+        lic = {"id": "BW-7", "kind": "legal", "title": "Missing MIT notice", "severity": "low", "confidence": "high",
+               "location": {"file": "docs/third-party-licenses.csv", "line": 3}, "jurisdictions": ["LICENSE"],
+               "legal_basis": [{"law": "MIT License", "provision": "notice condition", "jurisdiction": "LICENSE", "verified": False}],
+               "evidence": {"observed": "docs/third-party-licenses.csv:3 notice=no"}, "fix": "ship the notice"}
+        self.assertEqual(bulwark.validate({"meta": {"jurisdiction": jd}, "findings": [lic]}), [])
+        self.assertEqual(bulwark.validate({"meta": {"jurisdiction": dict(jd, decision="undetermined", markets=[], applied=[])},
+                                           "findings": [lic]}), [])
+        c = self.base(evidence_type="contract", evidence={"observed": "api/spec.yaml:9"})
+        self.assertTrue(any("needs_runtime" in e for e in bulwark.validate({"findings": [c]})))
+
+    def test_codex_agents_toml(self):
+        files = bulwark.codex_agents(os.path.dirname(HERE))
+        self.assertEqual(sorted(files), ["bulwark-finding-verifier.toml", "bulwark-security-hunter.toml"])
+        for t in files.values():
+            self.assertIn('sandbox_mode = "read-only"', t)
+            self.assertIn("developer_instructions = \'\'\'", t)
+
+    def test_legacy_report_unchanged(self):  # T15
+        legacy = {"meta": {"target": "old"}, "findings": [self.base()]}  # 1.3 shape: no evidence/verification-mode fields
+        self.assertEqual(bulwark.validate(legacy), [])
+        with tempfile.TemporaryDirectory() as d:
+            md, sf = bulwark.render(legacy, d)
+            with open(md, encoding="utf-8") as fh:
+                text = fh.read()
+            self.assertNotIn("DRAFT", text)
+            self.assertIn("Not release-ready", text)
+            with open(sf, encoding="utf-8") as fh:
+                self.assertEqual(json.load(fh)["runs"][0]["results"][0]["level"], "error")
 
 
 if __name__ == "__main__":

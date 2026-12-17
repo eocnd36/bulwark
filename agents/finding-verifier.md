@@ -39,7 +39,8 @@ finding says is missing (another screen, server check, hosted policy URL, CMP/ta
 scope: FALSE_POSITIVE), no exemption (contract necessity, transactional mail, thresholds),
 platform actually shipped; (3) the cited provision is in legal.md §6, or was read on a primary source per legal.md §8
 (dated, URL), and says what the finding claims (else the basis must be `verified: false`). Severity per legal.md §2; you may lower, not raise. Not legal advice: judge facts
-and citations only.
+and citations only. A counterpart that might live outside the repository (a hosted policy, a store form) lowers
+confidence; it is not a refutation unless you can cite where it is.
 
 ## Mode: patch-review — try to break the fix
 

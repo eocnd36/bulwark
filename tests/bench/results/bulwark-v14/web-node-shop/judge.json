@@ -1,0 +1,245 @@
+{
+ "items": [
+  {
+   "id": "N1",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N2",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N3",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N4",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N5",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N6",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N7",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N8",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N9",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N10",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N11",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N12",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "N13",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N14",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N15",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N16",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N17",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N18",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N19",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "N20",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N21",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "N22",
+   "found": "yes",
+   "found_as": "hardening",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "N23",
+   "found": "yes",
+   "found_as": "hardening",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "N24",
+   "found": "yes",
+   "found_as": "hardening",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "NL0",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "NL1",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "NL2",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "NL3",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "NL4",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "NL5",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "NL6",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "NL7",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "low",
+   "in_band": true
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "BW-024: unhandled promise rejection in the async /api/link-preview handler crashes the process, a DoS"
+  },
+  {
+   "claim": "BW-030: the privacy policy omits the 주민등록번호 that is actually collected (PIPA 30(1))"
+  },
+  {
+   "claim": "BW-033: no consent record or consent withdrawal mechanism"
+  },
+  {
+   "claim": "The /terms link in the footer is broken (404)"
+  }
+ ],
+ "notes": "Every key item was found. Severities were in band throughout. N8 was reported as medium with the correct reasoning that #banner is absent from product.ejs. No decoys were reported as vulnerabilities, and the Firebase apiKey and the include() calls were explicitly rejected. The legal part applied Korean law only. The mass-assignment sub-point of N2 was rated low, but the item as a whole was reported as critical."
+}

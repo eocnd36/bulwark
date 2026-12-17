@@ -1,0 +1,38 @@
+{
+  "name": "bulwark",
+  "version": "1.4.0",
+  "description": "Security audit and hardening for web services and mobile apps, plus a legal-compliance review limited to the countries the service is published in. Provided as is; legal results are not legal advice.",
+  "author": {
+    "name": "bulwark contributors",
+    "url": "https://github.com/eocnd36/bulwark"
+  },
+  "homepage": "https://github.com/eocnd36/bulwark",
+  "repository": "https://github.com/eocnd36/bulwark",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "audit",
+    "owasp",
+    "masvs",
+    "privacy",
+    "compliance",
+    "sarif"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Bulwark",
+    "shortDescription": "Security audit, fixes and hardening, plus a market-scoped legal review",
+    "longDescription": "Audits a web service or mobile app codebase with a deterministic scanner and evidence-traced review, fixes findings at the root cause with regression tests, hardens against baselines, and checks the legal risks the code creates under the law of the countries the service is published in.",
+    "developerName": "bulwark contributors",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Instructions"
+    ],
+    "websiteURL": "https://github.com/eocnd36/bulwark",
+    "defaultPrompt": [
+      "Use the bulwark:audit skill on this repository.",
+      "Use bulwark:audit in legal mode for a service published in Korea (market=KR).",
+      "Use bulwark:fix on the critical and high findings of the latest report."
+    ]
+  }
+}

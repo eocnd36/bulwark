@@ -5,7 +5,8 @@ description: Secure-by-default rules to apply while writing or changing code tha
 
 # Secure coding guardrails
 
-Apply these while you write code. If a requirement forces you to break one, say so explicitly to the user and
+Apply these while you write code (Claude Code or Codex; references are under the plugin root, see
+`references/hosts.md`). If a requirement forces you to break one, say so explicitly to the user and
 contain it. Details and framework snippets: `${CLAUDE_PLUGIN_ROOT}/references/` (web, api-backend, mobile,
 infra-supply-chain, llm-agents, hardening-baselines).
 

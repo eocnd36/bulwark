@@ -81,12 +81,30 @@ Adjustments: one level down when a lawful basis that needs no consent clearly co
 GDPR 6(1)(b) (not verified — cite with `verified: false`) for data strictly needed to perform the contract — notice is
 still required). Confidence ≤ medium when the counterpart (consent screen, hosted policy) may live outside the repo.
 
+**What moves a legal finding up or down** (write the factors in `exposure`, so the rating can be reproduced):
+1. *Effect, not form*: an observed record or code path where personal data is actually processed without the
+   required consent, or a right is actually refused (marketing sent after a recorded refusal; analytics with location
+   running before consent; access requests limited to paying members) → high. A defect in the form that invites
+   the wrong choice but has no evidence of processing yet (a pre-checked box, a bundled statement, a missing notice
+   line) → medium. A document gap where the behaviour may be lawful → low.
+2. *Scale and repetition*: every user / every order (a sign-up or checkout rule) weighs more than an edge path.
+3. *Sensitivity*: identifiers whose processing is prohibited, health, children's data, location → one level up
+   when the effect is real.
+4. *Certainty of applicability*: thresholds, distribution, the user's status (child, consumer) unknown → keep the
+   rating but lower confidence and say which fact decides it.
+A provision being fined or criminal does not by itself make a finding critical; the effect in this product does.
+bulwark keeps UI/notice defects at medium by default on purpose: rating every consent defect high hides the few
+cases where data is actually processed or rights actually refused. Raise a finding only with evidence of effect.
+
 ## 3. Verify by refutation (same discipline as security)
 
 For every legal candidate and draft finding:
 1. **Is the behaviour real?** Search for the missing piece elsewhere: another screen, a server-side check, a
    hosted policy URL in config, a CMP loaded by a tag manager, an account-deletion API called from settings. Cite what
    you searched. A missing UI in this repo with a plausible external counterpart → `confidence: low` and say so.
+   Rejecting a lead needs evidence that the counterpart exists (the hosted policy says it, the deletion API is called);
+   that it *might* exist outside the repository is a reason for low confidence and a stated condition, never for a
+   rejection.
 2. **Does the rule apply?** Is its jurisdiction a published market (or the store the app ships to)? If not, drop it —
    it is out of scope, not a finding. Exemptions (contract necessity, transactional vs marketing email,
    thresholds)? Platform actually shipped?
@@ -143,6 +161,33 @@ Critical/high legal findings go to `finding-verifier` like vulnerabilities and n
 | ATT before reading IDFA / tracking | S `legal-ios-att-missing` | Apple 5.1.2(i) | medium |
 | Prominent disclosure + affirmative consent for sensitive data on Android; health data use limited | M | Play User Data policy; Android health permissions guidance | medium |
 
+### Terms, policies and operations (mode `policy-docs`: compare the documents with what the code and records do)
+These checks read the privacy notice, terms, refund/review rules and operational config together. Report a finding
+only where a document and the observed behaviour conflict, or a clause is one the law voids; quote both sides
+(file:line), never the personal values. This is a comparison, not a legal opinion on the whole document.
+
+| Check | How | KR basis | Default sev |
+|---|---|---|---|
+| Notice names every personal-data category actually collected (and purpose/required-optional match) | S `legal-notice-field-gap` + M | PIPA 30(1)8 with 시행령 31(1)1 (items processed); 15(2)2 (items, at consent). US-CA: CCPA 1798.100(a)(1) | medium (high if the missing field is sensitive or prohibited) |
+| Deletion promised in the notice vs what deletion/retention jobs do | M: read worker/retention config | PIPA 21(1), 36(3) | high if data is kept contrary to the promise |
+| Non-essential data kept indefinitely; a statutory retention period is *not* a finding (21(1) proviso, 21(3)) | M | PIPA 21(1), 21(3) | medium |
+| Rights (access, correction, deletion, withdrawal) limited to paid tiers, office hours or harder channels than sign-up | M | PIPA 35(1), 37(1), 38(4); fees as such may be lawful (38(3)) | high when refused, low when only a fee |
+| Withdrawal of ordinary goods refused or shortened; misdescribed goods limited | M | 전자상거래법 17(1), 17(3) | medium |
+| Refunds later than 3 business days after return; penalties/charges for withdrawal | M | 전자상거래법 18(2), 18(9) | medium |
+| Clause excluding liability for intent or gross negligence | M | 약관법 7 (1호) | medium (void clause) |
+| Clause letting the operator change the agreed goods/price unilaterally without good reason | M | 약관법 10 (1호) | medium |
+| Reviews shown without the collection/rating/deletion rules (who may write, period, rating effect, deletion and objection) | M | 전자상거래법 21-4(1); 시행령 27-3 | low-medium |
+
+Undisclosed incentivised reviews and recommendation/endorsement labelling are under a different law (표시·광고법)
+that this guide has not checked: report them as `verified: false` leads.
+
+### Third-party licenses (separate taxonomy, `jurisdictions: ["LICENSE"]`)
+License duties are contracts, not national law, so they are not scoped by market. `license-notice-missing`
+(permissive licenses: the copyright/license notice must travel with the work) and `license-copyleft-review`
+(GPL/AGPL/LGPL/MPL: duties depend on whether and how the work is distributed or linked — keep it conditional until
+those facts are known). A component whose notice is recorded as included passes and is listed in
+`coverage.control_reviews`. License texts are not in §6: cite them `verified: false` unless checked per §8.
+
 ### Accessibility (M, report as `low` leads unless the user asks for a conformance audit)
 EU: European Accessibility Act, Directive (EU) 2019/882, defines and covers e-commerce services and applies to services
 from 28 June 2025. KR: 장애인차별금지법 21(1)-(2) (equal access to electronic information and mobile apps).
@@ -165,19 +210,29 @@ from 28 June 2025. KR: 장애인차별금지법 21(1)-(2) (equal access to elect
 - Never write final legal text (policy/terms prose) as if authoritative: produce a checklist of required items and
   mark the document work `needs-manual`.
 
-## 6. Verified provisions (checked 2026-12-02/03)
+## 6. Verified provisions (checked 2026-12-02/03; versions re-checked 2026-12-16)
 
 KR statutes were read from the legalize-kr mirror of 국가법령정보센터 (law.go.kr); each file records its 법령MST,
-공포일 and 시행일. **PIPA snapshot: MST 289415, promulgated 2026-09-08, effective 2027-03-09** — later than the check
-date, so wording marked "<개정/신설 2026…>" may not be in force yet; confirm on law.go.kr before relying on those
-parts (e.g. 64-2(2)).
+공포일 and 시행일, and its git history keeps earlier versions. **Only the version in force on the audit date counts as
+verified.** Copy into each `legal_basis` entry: `effective_from`, `effective_to` (if a later version is already
+promulgated), `retrieved_at` and `source_type`; `render` refuses a verified basis whose version is not in force on
+`meta.audit_date` (default `meta.date`). For audits after the `effective_to` date, re-check the article in the next
+version (§8 case 1) before marking it verified.
 
-| Law | Provisions checked | Source (read) | Version |
+PIPA: the version in force from 2026-09-11 is MST 283839 (promulgated 2026-03-10); MST 289415 (promulgated
+2026-09-08) takes effect 2027-03-09. Every PIPA article cited here was compared in both versions on 2026-12-16 and
+is word-for-word identical.
+
+| Law | Provisions checked | Source (read) | Version · in force (from – to) |
 |---|---|---|---|
-| 개인정보 보호법 (PIPA) | 15, 16, 17, 21, 22, 22-2, 23, 24-2, 28-8, 30, 36, 37, 64-2(1) | https://github.com/legalize-kr/legalize-kr/blob/main/kr/개인정보보호법/법률.md | MST 289415, 시행 2027-03-09 |
+| 개인정보 보호법 (PIPA) | 15, 16, 17, 21, 22, 22-2, 23, 24-2, 28-8, 29, 30, 35, 36, 37, 38, 64-2(1) | https://github.com/legalize-kr/legalize-kr/blob/389971b3f2/kr/개인정보보호법/법률.md (law.go.kr lsiSeq 283839) | MST 283839 · 2026-09-11 – 2027-03-08 |
+| 개인정보 보호법 (PIPA), next version | same articles, identical text | https://github.com/legalize-kr/legalize-kr/blob/main/kr/개인정보보호법/법률.md | MST 289415 · from 2027-03-09 |
 | 정보통신망법 | 22-2, 50 | https://github.com/legalize-kr/legalize-kr/blob/main/kr/정보통신망이용촉진및정보보호등에관한법률/법률.md | MST 290001, 시행 2026-10-02 |
 | 위치정보법 | 9, 15, 18, 19 | https://github.com/legalize-kr/legalize-kr/blob/main/kr/위치정보의보호및이용등에관한법률/법률.md | MST 277359, 시행 2025-10-01 |
-| 전자상거래법 | 10, 13, 17, 21-2 | https://github.com/legalize-kr/legalize-kr/blob/main/kr/전자상거래등에서의소비자보호에관한법률/법률.md | MST 282793, 시행 2026-07-21 |
+| 전자상거래법 | 10, 13, 17(1), 17(3), 18(2), 18(9), 21-2, 21-4 (21-4 new in this version) | https://github.com/legalize-kr/legalize-kr/blob/main/kr/전자상거래등에서의소비자보호에관한법률/법률.md | MST 282793 · from 2026-07-21 |
+| 전자상거래법 시행령 | 27-3 | https://github.com/legalize-kr/legalize-kr/blob/main/kr/전자상거래등에서의소비자보호에관한법률/시행령.md | MST 292285 · from 2026-12-01 |
+| 개인정보 보호법 시행령 | 31(1) (items the privacy policy must state, via PIPA 30(1)8) | https://github.com/legalize-kr/legalize-kr/blob/main/kr/개인정보보호법/시행령.md | MST 291731 · from 2026-11-10 |
+| 약관의 규제에 관한 법률 (약관법) | 6, 7, 10 | https://github.com/legalize-kr/legalize-kr/blob/main/kr/약관의규제에관한법률/법률.md | MST 260031 · from 2024-02-09 |
 | 장애인차별금지법 | 21 | https://github.com/legalize-kr/legalize-kr/blob/main/kr/장애인차별금지및권리구제등에관한법률/법률.md | MST 279699, 시행 2025-11-11 |
 | GDPR (EU) 2016/679 | Art. 3(2), 7(1)-(4), 8(1), 9(1)-(2)(a), 13(1), 17(1), 25(2), 44, 83(5); recital 32 | https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679 | OJ text |
 | ePrivacy Directive 2002/58/EC | Art. 5(3) as amended by 2009/136/EC | https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02002L0058-20091219 | consolidated 2009-12-19 |
@@ -200,7 +255,7 @@ parts (e.g. 64-2(2)).
 
 - **UK GDPR, Data Protection Act 2018, PECR**: not read. For a UK market, cite them with `jurisdiction: "UK"` and
   `verified: false`, or check them on the web per §8 case 2; never cite EU law for UK users.
-- **PIPA 시행령 and 고시** (e.g. consent display method, retention periods), **정보통신망법 시행령** (the "(광고)" label
+- **PIPA 시행령 (other than 31(1)) and 고시** (e.g. consent display method, retention periods), **정보통신망법 시행령** (the "(광고)" label
   format, re-confirmation interval), **전자상거래법 시행령/시행규칙**: not read — cite the statute article only.
 - **US state laws other than California** (e.g. Washington My Health My Data Act, other state privacy laws), **SSN
   restrictions**, **ADA website accessibility**: not covered.
@@ -219,8 +274,8 @@ reports and benchmark grading); it works offline and in CI; and it keeps the mod
 or half-remembered article numbers. Web research is a **targeted check** on top of it, used only in the
 verification step (step 4 of the audit; the verifier agent has no web tools), for three cases:
 
-1. **Is it in force?** A provision in §6 whose snapshot is future-dated or recently amended (e.g. PIPA snapshot
-   effective 2027-03-09, wording marked "2026 개정/신설") and that a finding relies on.
+1. **Is it in force?** The audit date is past a version's `effective_to`, or a provision was amended recently and a
+   finding relies on it: read the version in force on the audit date (legalize-kr history or law.go.kr).
 2. **A provision not in §6** that a finding needs, for a published market that §6 covers.
 3. **A published market §6 does not cover** (`not_covered`, e.g. JP): the provisions for the §4 checks that apply.
 

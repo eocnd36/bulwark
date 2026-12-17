@@ -69,6 +69,24 @@ Field rules
   "platforms": [], "signals": ["KR · currency · file:line …"]}`. Every finding's `jurisdictions` and every basis's
   `jurisdiction` must be a published market (`markets`/`applied`) or a shipped store (`platforms`); with
   `undetermined`, only `platforms`. `render` refuses anything else.
+- Evidence model (optional; 1.4+, older reports stay valid — see severity-and-verification.md §1b):
+  `evidence_type`: source_trace (default) | effective_config | contract | observed_record | cross_artifact — anything but
+  source_trace needs `evidence.observed` instead of source/sink; `evidence_status`: confirmed_code |
+  confirmed_configuration | confirmed_record | needs_runtime (`needs_runtime` = potential severity, own report section,
+  no verification required, not a blocker, SARIF note; a `contract` cannot be `confirmed_code`);
+  `checks`: `[{"control", "verdict": "fail|pass|needs_runtime|not_reviewed", "severity", "evidence"}]` for several
+  controls under one root cause.
+- `verification_mode` (optional): independent_agent | same_model_refutation | unavailable. Anything but
+  independent_agent on an open critical/high finding makes the report a draft (title, verdict, SARIF warning).
+- `meta.audit_date` (YYYY-MM-DD; defaults to `meta.date`) is the date the law is checked against. `legal_basis`
+  entries may carry `effective_from`, `effective_to`, `retrieved_at` (YYYY-MM-DD) and `source_type` (statute |
+  enforcement_decree | regulation | guideline | store_policy | license | case_law); a verified basis whose version is
+  not in force on the audit date is refused. Licenses use `jurisdictions: ["LICENSE"]`.
+- `meta.coverage.scanner`: `{"status": "ran|not_run|failed", "reason"}` (reason required unless it ran);
+  `meta.coverage.control_reviews`: `[{"control", "verdict": "pass|rejected|not_reviewed|conditional", "evidence"}]` —
+  controls examined and found fine, rejected look-alikes, conditional items. `meta.jurisdiction.platform_evidence`:
+  `{"APPLE": "code|store-listing"}` (code alone → store rules apply only if distributed).
+- When validation fails, `render` writes `REPORT.draft.md` (with the errors) and no `REPORT.md`/SARIF.
 - `verification`: required for critical/high vulnerabilities and legal findings — the independent `finding-verifier` verdict and its
   decisive reasoning. `render` refuses a report without it.
 - `severity`: critical | high | medium | low | info (info only for hardening/context).

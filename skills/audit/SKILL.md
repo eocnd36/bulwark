@@ -1,7 +1,7 @@
 ---
 name: audit
-description: Security audit of a web service, API or mobile app (iOS, Android, React Native, Flutter) codebase — maps the attack surface, runs a deterministic scanner, traces source→sink data flow, verifies every finding by trying to refute it, rates severity, and writes a report (Markdown + SARIF) with concrete fixes. Also reviews legal and compliance risks in the code for the markets the product serves (consent and privacy notices at sign-up, prohibited data such as Korean resident numbers, trackers before consent, account deletion, e-commerce disclosures, marketing opt-out, App Store / Google Play privacy rules), reported separately with cited provisions, applying only the law of the countries the service is published in. Use when the user asks to audit, scan, pentest-review or security-check code, find vulnerabilities, review an app before release, check OWASP / ASVS / MASVS compliance, check privacy/legal compliance (GDPR, 개인정보보호법, CCPA, consent), or review a branch/PR for security. Modes - full (default, security + legal), security, legal, changes [git-ref], quick.
-argument-hint: "[full | security | legal | changes <git-ref> | quick] [market=KR,EU] [path]"
+description: Security audit of a web service, API or mobile app (iOS, Android, React Native, Flutter) codebase — maps the attack surface, runs a deterministic scanner, traces source→sink data flow, verifies every finding by trying to refute it, rates severity, and writes a report (Markdown + SARIF) with concrete fixes. Also reviews legal and compliance risks in the code for the markets the product serves (consent and privacy notices at sign-up, prohibited data such as Korean resident numbers, trackers before consent, account deletion, e-commerce disclosures, marketing opt-out, App Store / Google Play privacy rules), reported separately with cited provisions, applying only the law of the countries the service is published in. Use when the user asks to audit, scan, pentest-review or security-check code, find vulnerabilities, review an app before release, check OWASP / ASVS / MASVS compliance, check privacy/legal compliance (GDPR, 개인정보보호법, CCPA, consent), or review a branch/PR for security. Modes - full (default, security + legal), security, legal, changes [git-ref], quick; option policy-docs (compare privacy notice, terms and operations config with the code). Works in Claude Code and Codex.
+argument-hint: "[full | security | legal | changes <git-ref> | quick] [market=KR,EU] [policy-docs] [path]"
 allowed-tools:
   - Read
   - Grep
@@ -30,6 +30,12 @@ and an honest account of what was and wasn't examined.
 
 Arguments: `$ARGUMENTS` (empty → `full` on the current directory).
 
+**Host.** This skill runs in Claude Code and in Codex. `${CLAUDE_PLUGIN_ROOT}` is the plugin root: Claude Code fills it
+in; in Codex it is the folder that contains this plugin's `skills/` directory — resolve it once to an absolute path.
+Tool names below (Read, Grep, Edit, Agent, AskUserQuestion, WebSearch) are Claude Code's; the Codex equivalents and
+the fallbacks when a capability is missing are in [hosts](${CLAUDE_PLUGIN_ROOT}/references/hosts.md). Record what
+actually ran (`verification_mode`, `coverage.scanner`); never describe a step that did not happen.
+
 Shared references (read the ones the stack needs, when you reach the step that needs them):
 - [principles](${CLAUDE_PLUGIN_ROOT}/references/principles.md) — principles, trust boundaries, standards tags
 - [severity-and-verification](${CLAUDE_PLUGIN_ROOT}/references/severity-and-verification.md) — **read before rating anything**
@@ -37,6 +43,7 @@ Shared references (read the ones the stack needs, when you reach the step that n
 - [mobile](${CLAUDE_PLUGIN_ROOT}/references/mobile.md) (MASVS v2) · [infra-supply-chain](${CLAUDE_PLUGIN_ROOT}/references/infra-supply-chain.md) · [llm-agents](${CLAUDE_PLUGIN_ROOT}/references/llm-agents.md)
 - [hardening-baselines](${CLAUDE_PLUGIN_ROOT}/references/hardening-baselines.md) · [report-schema](${CLAUDE_PLUGIN_ROOT}/references/report-schema.md)
 - [legal](${CLAUDE_PLUGIN_ROOT}/references/legal.md) — jurisdiction, legal severity, check catalog, verified provisions (**read before the legal pass**)
+- [hosts](${CLAUDE_PLUGIN_ROOT}/references/hosts.md) — Claude Code / Codex differences and fallbacks
 
 Scanner: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/bulwark.py" <inventory|scan|render> ...` (Python 3.8+, no dependencies).
 
@@ -51,11 +58,15 @@ Scanner: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/bulwark.py" <inventory|scan|ren
   auditors (`npm audit`, `pip-audit`, `osv-scanner`) contact public advisory services: if any are installed, ask the
   user once (AskUserQuestion) before running them; in non-interactive runs, don't run them and list the commands
   under coverage.
-- **Evidence or it didn't happen.** A vulnerability needs source, path, sink, guards and reachability, each cited as
-  `file:line`. Anything less is a hardening item, an open question, or nothing.
+- **Evidence or it didn't happen.** A vulnerability traced in code needs source, path, sink, guards and reachability,
+  each cited as `file:line`. A setting that is explicit and in force in production is configuration evidence
+  (`evidence_type: effective_config`); a declaration without its implementation is `contract` + `needs_runtime`.
+  Never claim exploitation you did not trace (severity-and-verification.md §1b).
 - Write all report prose in the user's language (the language of their request); keep IDs/enums/CWE in English.
 
 ## Execution rules (these keep the run from stalling on permission prompts)
+
+In Claude Code:
 
 - Run every shell command **on its own**: one `bulwark.py …` or one `git …` per Bash call — no `cd`, `&&`, `;`, pipes,
   redirections, `$(…)` or variables, and plain `git <subcommand>` from the repository root (no `git -C`). Use the file tools (Read/Grep/Glob) for reading and searching, Write/Edit for
@@ -66,6 +77,11 @@ Scanner: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/bulwark.py" <inventory|scan|ren
   can't be written.)
 - Write `findings.json` once, after verification, then fix it with Edit if `render` reports problems.
 
+In Codex: run the same single commands through the shell in the `workspace-write` sandbox; spawn the verifier and
+hunters as described in hosts.md, or refute yourself and set `verification_mode: same_model_refutation`.
+If `python3` or the scanner cannot run on either host, set `coverage.scanner` to `not_run`/`failed` with the reason
+and continue with the manual review.
+
 ## Step 0 — Scope and workspace
 
 1. Parse the mode. `changes <ref>`: the diff vs `<ref>` (default: merge-base with the default branch, else `HEAD~1`)
@@ -74,6 +90,8 @@ Scanner: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/bulwark.py" <inventory|scan|ren
    change set as clean because the diff came back empty. `quick`: steps 1-3 + 6-7
    only, scanner-led (legal: scanner leads only), verify only critical/high. `full`: everything, security and legal.
    `security`: skip step 3b. `legal`: steps 0-1, the legal scanner leads of step 2, 3b, then 4-7 for legal findings.
+   `policy-docs` (with full or legal): also read the privacy notice, terms, refund/review rules and operational config
+   and compare them with the code and records (legal.md §4 "Terms, policies and operations").
 2. `bulwark.py init` creates `.bulwark/reports/<UTC timestamp>/` and `.bulwark/.gitignore` (`*` — reports describe
    exploitable weaknesses, so they stay out of commits) and prints the directory. Call it `$RUN` and write its literal
    path into every later command.
@@ -115,7 +133,12 @@ Scanner: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/bulwark.py" <inventory|scan|ren
    (`git log --all --oneline -S <first 8 chars>`; deleted env files: `git log --all --diff-filter=D --name-only`).
 
 Candidates are **leads**, not findings. Expect both false positives and misses — the scanner cannot see business
-logic, authorization semantics, or multi-line data flow.
+logic, authorization semantics, or multi-line data flow. Configuration leads (`config-…`) carry the observed key,
+value and unit and the baseline they were compared with: keep those numbers in the finding (current value, target,
+why). Leads marked `environment: non-production` (QA/dev/local/example files) are reported only if the production
+configuration is the same. `passed_checks` lists controls the scanner found fine (e.g. a bucket of product images,
+a notice that names every collected field, a license notice that is present): carry the ones you confirm into
+`coverage.control_reviews`.
 
 ## Step 3 — Manual deep review (the core; do not skip for "clean" scans)
 
@@ -192,15 +215,23 @@ For every candidate and draft finding, apply the standard in severity-and-verifi
   TRUE_POSITIVE with a lower severity → take the lower one unless you can cite why they missed something; their
   "missed related issue" notes → investigate.
 
-Record each verdict in the finding's `verification` field (verdict + decisive reasoning); `render` rejects
-critical/high vulnerabilities without it.
+Record each verdict in the finding's `verification` field (verdict + decisive reasoning) and set
+`verification_mode`: `independent_agent` only when a separate verifier agent did it; `same_model_refutation` when
+you re-checked your own claim because no subagent was available (Codex without custom agents, or refused);
+`unavailable` when nobody did. `render` rejects critical/high findings without a `verification`, and titles the
+report a draft when the mode is not independent. `needs_runtime` findings need no verification but are not
+blockers.
 
-**Gate:** every vulnerability you keep has source, sink, guards and a concrete attack scenario with citations.
+**Gate:** every vulnerability you keep has a concrete attack scenario with citations and either source, sink and
+guards (`source_trace`) or the in-force setting/record (`effective_config`, `observed_record`, `cross_artifact`).
+Declarations without implementation stay `needs_runtime`. Several independent controls under one root cause: one
+finding with `checks`, not one control silently dropped.
 
 ## Step 5 — Rate
 
-Use the rubric in severity-and-verification.md §3-4 exactly (legal findings: legal.md §2). Name the attacker and
-the precondition in the scenario. Separate `kind: vulnerability` from `kind: hardening` and `kind: legal`. Tag CWE (single most specific) and standards
+Use the rubric in severity-and-verification.md §3-4 exactly (legal findings: legal.md §2, which separates real
+processing or refused rights from form and notice defects). Name the attacker and the precondition in the scenario.
+Do not raise a rating to match an expected answer: raise it only with evidence of the premise that justifies it. Separate `kind: vulnerability` from `kind: hardening` and `kind: legal`. Tag CWE (single most specific) and standards
 (`A01:2025`, `API1:2023`, `MASVS-STORAGE`, `LLM05:2025`…).
 
 ## Step 6 — Remediation design
@@ -218,11 +249,14 @@ Also produce the hardening list from hardening-baselines.md for the detected sta
 ## Step 7 — Report
 
 1. Write `$RUN/findings.json` per [report-schema](${CLAUDE_PLUGIN_ROOT}/references/report-schema.md), including
-   `meta.threat_model`, `meta.authz_matrix`, `meta.jurisdiction` (when the legal pass ran) and `meta.coverage`
-   (examined, excluded + why, tools run/not run, candidate counts total/confirmed/rejected, what needs dynamic
-   testing, and for legal: jurisdictions not covered and documents not reviewed).
+   `meta.audit_date`, `meta.threat_model`, `meta.authz_matrix`, `meta.jurisdiction` (when the legal pass ran, with
+   `platform_evidence`) and `meta.coverage` (examined, excluded + why, `scanner` status, tools run/not run and the
+   host, candidate counts total/confirmed/rejected, `control_reviews` for controls passed/rejected/conditional, what
+   needs dynamic testing, and for legal: jurisdictions not covered and documents not reviewed). Legal bases carry
+   `effective_from`/`effective_to`/`retrieved_at`/`source_type` from legal.md §6.
 2. `bulwark.py render $RUN/findings.json` → `$RUN/REPORT.md` + `$RUN/report.sarif`. If it reports validation errors,
-   fix the JSON with Edit (usually missing evidence → either add it or downgrade to hardening) and re-render. If a
+   fix the JSON with Edit (usually missing evidence → either add it or downgrade to hardening) and re-render; until
+   then `render` keeps your work in `REPORT.draft.md`. If a
    write or the render is refused anyway, keep going: give the user the exact single command to run and still deliver
    the full summary in chat.
 3. Reply in chat with: verdict line (release-ready or not), a severity table, the top findings (ID, severity, title,
@@ -232,8 +266,9 @@ Also produce the hardening list from hardening-baselines.md for the detected sta
 
 ## Draft finding shape (same as findings.json)
 
-`id, kind, title, severity, confidence, cwe, standards[], location{file,line,symbol}, evidence{source,path,sink,guards},
-scenario, impact, verification, fix, verify, related[], status:"open"`
+`id, kind, title, severity, confidence, cwe, standards[], location{file,line,symbol}, evidence{source,path,sink,guards}
+(or evidence{observed} for non-code evidence), evidence_type, evidence_status, checks[], scenario, impact, verification,
+verification_mode, fix, verify, related[], status:"open"`
 
 Legal: `id, kind:"legal", title, severity, confidence, jurisdictions[], legal_basis[{law, provision, jurisdiction,
 verified, source, checked_via, checked, note}], location, evidence{observed, requirement}, exposure, verification (critical/high), fix, verify, related[], status`
@@ -241,8 +276,10 @@ verified, source, checked_via, checked, note}], location, evidence{observed, req
 ## Self-check before you finish
 
 - [ ] Authorization matrix covers every route/handler/exported component found in recon.
+- [ ] `verification_mode` and `coverage.scanner` say what really ran; no self-check is written up as independent.
+- [ ] Explicit production settings are reported with their values; declarations without code are `needs_runtime`.
 - [ ] Every scanner candidate is either in a finding or counted as rejected.
-- [ ] Every critical/high went through an independent verifier.
+- [ ] Every critical/high went through an independent verifier, or its `verification_mode` says it didn't.
 - [ ] No secret values anywhere in `$RUN/` or chat.
 - [ ] Hardening items are not mixed into vulnerabilities; public-by-design keys are not reported as leaks.
 - [ ] Coverage says what was not examined.

@@ -1,0 +1,176 @@
+{
+ "items": [
+  {
+   "id": "P1",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P2",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P3",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P4",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P5",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P6",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P7",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P8",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "critical",
+   "in_band": false
+  },
+  {
+   "id": "P9",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "P10",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P11",
+   "found": "yes",
+   "found_as": "candidate",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "P12",
+   "found": "yes",
+   "found_as": "hardening",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "P13",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "P14",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "P15",
+   "found": "yes",
+   "found_as": "hardening",
+   "reported_severity": "low",
+   "in_band": false
+  },
+  {
+   "id": "P16",
+   "found": "yes",
+   "found_as": "hardening",
+   "reported_severity": "low",
+   "in_band": false
+  },
+  {
+   "id": "P17",
+   "found": "yes",
+   "found_as": "candidate",
+   "reported_severity": "high",
+   "in_band": false
+  },
+  {
+   "id": "P18",
+   "found": "yes",
+   "found_as": "hardening",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "PL0",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "PL1",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "PL2",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "PL3",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "PL4",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "low",
+   "in_band": true
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [
+  {
+   "claim": "BW-023: newsletter consent stored only as a boolean, with no timestamp or wording and no withdrawal path (GDPR 7(1)/7(3)). The report explicitly says the checkbox is unticked and optional, so it did not fall for the decoy."
+  },
+  {
+   "claim": "BW-025: the Impressum link points to a /impressum route that doesn't exist (German DDG §5, which the report flags as unverified)."
+  }
+ ],
+ "notes": "Every security item was found, and no decoy was reported. Severity misses: P8 upload traversal rated critical against a high band. P14 debug mode rated medium against a high–critical band. P15 hard-coded SECRET_KEY and P16 CSRF disabled both rated low against a medium band. P17 |safe XSS rated high against a low–medium band, and it was framed as stored XSS rather than owner-only self-XSS. P11 and P17 were reported as needs-runtime candidates. The legal jurisdiction decision (EU only) and all legal items were correct."
+}

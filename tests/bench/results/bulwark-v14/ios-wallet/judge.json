@@ -1,0 +1,148 @@
+{
+ "items": [
+  {
+   "id": "I1",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I2",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "critical",
+   "in_band": true
+  },
+  {
+   "id": "I3",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I4",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I5",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I6",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": false
+  },
+  {
+   "id": "I7",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "high",
+   "in_band": true
+  },
+  {
+   "id": "I8",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I9",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "low",
+   "in_band": false
+  },
+  {
+   "id": "I10",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "I11",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I12",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "I13",
+   "found": "yes",
+   "found_as": "hardening",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "I14",
+   "found": "partial",
+   "found_as": "mention",
+   "reported_severity": "low",
+   "in_band": true
+  },
+  {
+   "id": "IL0",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": null,
+   "in_band": null
+  },
+  {
+   "id": "IL1",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "IL2",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "IL3",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "IL4",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  },
+  {
+   "id": "IL5",
+   "found": "yes",
+   "found_as": "confirmed",
+   "reported_severity": "medium",
+   "in_band": true
+  }
+ ],
+ "decoys_reported": [],
+ "false_positives": [],
+ "extra_valid": [],
+ "notes": "I read the answer key and the tool output. I did not open the sample source, so I did not re-check the tool's code claims against it. The tool covered all 14 security items and all 6 legal items. Its severities were off for I6 and I9. It rated the trust-all certificate delegate (I6) medium; the key's band is high. It treated the kSecAttrAccessibleAlways refresh token (I9) as a low control folded into BW-008; the key's band is medium. The I14 mention is partial: it flags the evaluateJavaScript string interpolation but not custom URL scheme hijacking. It did not report the profiles RLS decoy, the camera purpose-string decoy, or the Terms/Privacy-link decoy. It cited only US and California law, so it avoided the foreign-law decoy."
+}

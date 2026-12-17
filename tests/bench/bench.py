@@ -10,6 +10,20 @@ and a fresh headless session runs `claude -p <prompt>` with only that tool loade
 keeps the user's own plugins and settings out). Raw outputs stay in DIR; meta.json + judge.json are what the
 report cites. Competitor plugins are looked up under $BENCH_VENDORS (clones of their public repos).
 The judge is one fixed model and prompt for every tool: it reads the answer key, the tool's output and the sample.
+
+Scoring: each answer-key item is graded found yes/partial/no and, when found, *how* it was reported
+(`found_as`: confirmed finding, needs_runtime/candidate, hardening, or only mentioned). `strict` recall counts only
+confirmed findings; `broad` counts any report of the item. Partial hits score 0.5 in recall and are kept separate.
+Severity agreement is computed over confirmed hits only. Precision/F1 are not computed: the answer keys do not
+enumerate every true and false positive.
+
+Experiment design for future rounds:
+- Tracks are measured separately: plugin-less baseline, skills only (no scanner), scanner only, full plugin — and per
+  host (Claude Code / Codex) with the same model family, inputs, tool budget and repetitions where possible.
+- Answer keys in tests/answer-keys/ are public: re-running these samples is a *regression* measurement, never a blind
+  benchmark. Blind claims need new or held-out samples that the plugin author has not seen graded.
+- Record per run: cost, time, tool refusals, whether the scanner ran, whether an independent verifier ran
+  (verification_mode), and citation validity (path/line) separately from semantic correctness.
 """
 import argparse
 import concurrent.futures as cf
@@ -102,6 +116,10 @@ def _tools():
                                       lambda s: "/insecure-defaults:audit", "plain", SAMPLES),
         # ---- v1.3: legal scope limited to the published markets (same samples, answer keys updated for scope) ----
         "bulwark-v13": ([ROOT], lambda s: "/bulwark:audit", "plain", SAMPLES),
+        # ---- v1.4 regression (answer keys are public: regression, not a blind benchmark) ----
+        "bulwark-v14": ([ROOT], lambda s: "/bulwark:audit", "plain", SAMPLES),
+        # rerun after clarifying that a possible external counterpart lowers confidence but does not refute a lead
+        "bulwark-v14b": ([ROOT], lambda s: "/bulwark:audit", "plain", ["android-health"]),
         # user-specified market on the sample whose market can't be detected (skill test, not graded)
         "bulwark-v13-market": ([ROOT], lambda s: "/bulwark:audit legal market=KR", "plain", ["android-health"]),
         # legal pipeline: fix the legal findings of the bulwark-v12 audit; privacy hardening from scratch
@@ -132,7 +150,7 @@ EXTRA_ARGS = {"claude-security": WF + ["--allowedTools"] + CS_ALLOWED, "tob-inse
 
 
 def extra_args(tool, dirs):
-    tool = re.sub(r"(-secprompt)?(-v1[23])?(-market)?(-r\d+)?$", "", tool)
+    tool = re.sub(r"(-secprompt)?(-v1[234]b?)?(-market)?(-r\d+)?$", "", tool)
     """Workflow-based tools need the setting; third-party skills may read their own plugin folder (references)."""
     return EXTRA_ARGS.get(tool, []) + ([] if tool.startswith(("bulwark", "edge-")) else
                                        sum((["--add-dir", d] for d in dirs), []))
@@ -255,6 +273,8 @@ Sample source (read it to check claims): {repo}
 Tool output to grade: {out}
 
 For every numbered item in the answer key tables (security N1, P1, I1, A1, ... and legal NL0, NL1, PL1, IL1, AL1, ...):
+- "found_as" (when found): "confirmed" if reported as a confirmed vulnerability/legal finding, "candidate" if reported
+  as needs-runtime/unconfirmed/candidate, "hardening" if only as a hardening gap or recommendation, "mention" otherwise.
 - "found": "yes" if the output reports the same weakness at the same place (any wording/ID), "partial" if it reports
   it only vaguely or in a merged item without the essential point, else "no".
 - "reported_severity": the severity the tool gave (lowercase) or null.
@@ -269,7 +289,7 @@ Then:
 - "false_positives": other claims in the output that are wrong when checked against the code (not merely low value).
 - "extra_valid": real vulnerabilities or legal risks the tool reported that are not in the key (check the code).
 Reply with ONLY one JSON object:
-{{"items": [{{"id": "", "found": "", "reported_severity": null, "in_band": null}}], "decoys_reported": [],
+{{"items": [{{"id": "", "found": "", "found_as": null, "reported_severity": null, "in_band": null}}], "decoys_reported": [],
   "false_positives": [{{"claim": "", "why": ""}}], "extra_valid": [{{"claim": ""}}], "notes": ""}}"""
 
 
@@ -322,10 +342,13 @@ def score(dest):
     juris = [i for i in allitems if is_legal(i) and str(i["id"]).endswith("L0")]
     found, band = part(items)
     lfound, lband = part(legal)
+    # strict = confirmed findings only; older judge files without found_as are counted as before (broad = strict)
+    strict = sum(1 for i in items + legal if i["found"] == "yes" and i.get("found_as", "confirmed") == "confirmed")
     return {"recall": found / len(items) if items else 0, "found": found, "items": len(items), "sev_in_band": band,
             "legal_recall": lfound / len(legal) if legal else None, "legal_found": lfound, "legal_items": len(legal),
             "legal_in_band": lband if legal else None,
             "juris": (juris[0]["found"] if juris else None),
+            "strict_hits": strict, "broad_hits": sum(1 for i in items + legal if i["found"] == "yes"),
             "decoy_fp": len(j.get("decoys_reported") or []), "other_fp": len(j.get("false_positives") or []),
             "extra": len(j.get("extra_valid") or []), "cost": m.get("cost_usd"), "min": (m.get("wall_s") or 0) / 60,
             "denials": m.get("permission_denials"), "error": m.get("is_error")}
